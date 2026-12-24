@@ -42,7 +42,7 @@ x-powerlab:
     upstream_path: Apps/Radarr/docker-compose.yml
     transform_version: 1.0-powerlab-secure
     synced_at: '2026-05-19T02:27:01Z'
-  icon: https://raw.githubusercontent.com/neochaotic/powerlab-store/v0.2.0/Apps/radarr/icon.png
+  icon: https://raw.githubusercontent.com/neochaotic/powerlab-store/v0.2.1/Apps/radarr/icon.png
   security:
     image_pin: pinned
     audit_notes: Reviewed during import from upstream catalog (see x-powerlab.source).

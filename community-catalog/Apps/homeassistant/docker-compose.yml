@@ -12,6 +12,8 @@ services:
     cap_add:
     - NET_ADMIN
     - NET_RAW
+    security_opt:
+    - apparmor=powerlab-homeassistant
     restart: unless-stopped
     stop_grace_period: 60s
     volumes:
@@ -41,15 +43,18 @@ x-powerlab:
     upstream_path: hand-authored
     transform_version: 1.0-powerlab-secure
     synced_at: '2026-12-24T00:00:00Z'
-  icon: https://raw.githubusercontent.com/neochaotic/powerlab-store/v0.2.0/Apps/homeassistant/icon.png
+  icon: https://raw.githubusercontent.com/neochaotic/powerlab-store/v0.2.1/Apps/homeassistant/icon.png
   security:
     image_pin: pinned
     audit_notes: Official Home Assistant Container image (ghcr.io/home-assistant),
       version tag plus multi-arch index digest. network_mode host is a documented
       per-app exception (docs/adr/0001-home-assistant-host-network.md) because discovery
       needs multicast. No privileged mode; cap_add is limited to NET_ADMIN and NET_RAW
-      for the Bluetooth integration, with the host /run/dbus bound read-only. No Docker
-      socket mount, no device mappings by default, single data bind under /DATA/PowerLabAppData/homeassistant.
+      for the Bluetooth integration, with the host /run/dbus bound read-only. Bluetooth
+      also needs BlueZ on the host. Runs under PowerLab's powerlab-homeassistant AppArmor
+      profile (docker-default plus D-Bus to org.bluez only) where the host has AppArmor,
+      otherwise under Docker's default; never unconfined. No Docker socket mount,
+      no device mappings by default, single data bind under /DATA/PowerLabAppData/homeassistant.
   tips:
     before_install:
       en_us: Linux only (host networking does not work on Docker Desktop). Runs Home
@@ -57,7 +62,8 @@ x-powerlab:
         companion services such as an MQTT broker as separate PowerLab apps. To use
         a Zigbee, Z-Wave or Thread USB stick, follow the PowerLab Home Assistant guide
         (Fork as Custom App, then add the stick under Devices using its /dev/serial/by-id/
-        path).
+        path). For Bluetooth, the host needs BlueZ (package bluez, bluetooth service
+        running); see the PowerLab Home Assistant guide.
   author: Home Assistant
   developer: Open Home Foundation
   main: homeassistant
