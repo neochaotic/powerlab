@@ -1,0 +1,9 @@
+kind: Internal
+body: >-
+  Database dependencies bumped: gorm v1.31.2, glebarez/sqlite v1.11.0
+  (go-sqlite v1.23.0), modernc.org/sqlite v1.64.0 and goose v3.30.2, in
+  every module that uses them. An upgrade check opened databases created
+  by the previous versions (core, user-service, local-storage and both
+  message-bus files) with the new ones: the schema stayed identical,
+  `PRAGMA integrity_check` returned ok and no migration ran again.
+time: 2026-12-24T09:20:00.000000-03:00
