@@ -13,10 +13,10 @@
 	let {
 		isOpen = $bindable(false),
 		onClose
-	} = $props<{
+	}: {
 		isOpen: boolean;
 		onClose: () => void;
-	}>();
+	} = $props();
 
 	let terminalContainer = $state<HTMLElement | undefined>();
 	let terminal: XTerm | null = null;

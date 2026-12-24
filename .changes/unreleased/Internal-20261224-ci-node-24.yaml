@@ -1,0 +1,3 @@
+kind: Internal
+body: 'CI: frontend jobs run on Node 24 (npm 11) instead of Node 20. The UI has no committed lockfile, so every run resolves dependencies fresh, and that broke in two ways: `hookified@3.3.1` requires Node >= 22.18 (fatal under `engine-strict=true`), and npm 10 crashes in peer resolution ("Cannot read properties of null (reading ''edgesOut'')"). The fresh tree also pulls Svelte 5.63, which rejects the generic `$props<T>()` form, so `MiniProgress` and `Terminal` now type their props with an annotation. Contributor docs list Node.js 24+.'
+time: 2026-12-24T00:00:00Z
