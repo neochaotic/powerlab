@@ -3,6 +3,7 @@ package service
 import (
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/compose-spec/compose-go/v2/types"
@@ -74,4 +75,25 @@ func TestAppArmorProfileLoaded_ParsesKernelList(t *testing.T) {
 	assert.Assert(t, profileListed(path, "/usr/bin/man"))
 	assert.Assert(t, !profileListed(path, "powerlab"))
 	assert.Assert(t, !profileListed(filepath.Join(dir, "missing"), "docker-default"))
+}
+
+// "Fork as Custom App" starts from GET /v2/app_management/compose/{id},
+// which re-reads the installed docker-compose.yml and renders it with
+// GenerateYAMLFromComposeApp. The fork must keep the AppArmor option,
+// or Bluetooth would break for anyone who forks to add a USB stick.
+func TestGenerateYAMLFromComposeApp_KeepsAppArmorSecurityOpt(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "docker-compose.yml")
+	assert.NilError(t, os.WriteFile(path, []byte(`name: homeassistant
+services:
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:2026.12.3
+    network_mode: host
+    security_opt:
+      - apparmor=powerlab-homeassistant
+`), 0o600))
+	app, err := LoadComposeAppFromConfigFile("homeassistant", path)
+	assert.NilError(t, err)
+	out, err := GenerateYAMLFromComposeApp(*app)
+	assert.NilError(t, err)
+	assert.Assert(t, strings.Contains(string(out), "apparmor=powerlab-homeassistant"), string(out))
 }
