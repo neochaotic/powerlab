@@ -3,7 +3,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 (globalThis as unknown as { __APP_VERSION__: string }).__APP_VERSION__ = '0.5.13-test';
 
 const localStorageStore = new Map<string, string>();
-(globalThis as unknown as { localStorage: Storage }).localStorage = {
+vi.stubGlobal('localStorage', {
 	getItem: (k: string) => localStorageStore.get(k) ?? null,
 	setItem: (k: string, v: string) => {
 		localStorageStore.set(k, v);
@@ -16,7 +16,7 @@ const localStorageStore = new Map<string, string>();
 	get length() {
 		return localStorageStore.size;
 	}
-} satisfies Storage;
+} satisfies Storage);
 
 const { versionHandshake, RELOAD_ATTEMPTS_KEY } = await import('./versionHandshake.svelte');
 

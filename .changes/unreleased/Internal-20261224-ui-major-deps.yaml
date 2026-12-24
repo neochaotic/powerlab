@@ -1,0 +1,10 @@
+kind: Internal
+body: >-
+  UI major bumps: vitest and @vitest/coverage-v8 5, jsdom 31, @types/node 26,
+  js-yaml 5 and tailwind-variants 4. js-yaml 5 has no default export and
+  ships its own types, so imports use `import * as yaml` and
+  @types/js-yaml is dropped. jsdom 31 makes `window.localStorage`
+  read-only, so the tests that replaced it now use `vi.stubGlobal`. The
+  YAMLPreview parse-error test uses input that js-yaml 5 still rejects
+  (`: : :` is now valid YAML with null keys).
+time: 2026-12-24T09:10:00.000000-03:00

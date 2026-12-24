@@ -19,14 +19,14 @@ describe('auth.svelte module init — synchronous JWT rehydration', () => {
 	beforeEach(() => {
 		vi.resetModules();
 		const mockStorage: Record<string, string> = {};
-		global.localStorage = {
+		vi.stubGlobal('localStorage', {
 			getItem: vi.fn((key: string) => mockStorage[key] ?? null),
 			setItem: vi.fn((key: string, value: string) => { mockStorage[key] = value; }),
 			removeItem: vi.fn((key: string) => { delete mockStorage[key]; }),
 			clear: vi.fn(() => { for (const k in mockStorage) delete mockStorage[k]; }),
 			length: 0,
 			key: () => null
-		} as unknown as Storage;
+		} as unknown as Storage);
 	});
 
 	it('seeds client.authToken from localStorage the moment the store is imported', async () => {

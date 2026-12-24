@@ -3,7 +3,7 @@ import { describe, it, expect, vi } from 'vitest';
 (globalThis as unknown as { __APP_VERSION__: string }).__APP_VERSION__ = '0.5.13-test';
 
 const mockStorage: Record<string, string> = {};
-global.localStorage = {
+vi.stubGlobal('localStorage', {
 	getItem: vi.fn((key: string) => mockStorage[key] ?? null),
 	setItem: vi.fn((key: string, value: string) => {
 		mockStorage[key] = value;
@@ -16,7 +16,7 @@ global.localStorage = {
 	}),
 	length: 0,
 	key: (i: number) => Object.keys(mockStorage)[i] ?? null
-} as Storage;
+} as Storage);
 
 vi.mock('$lib/stores/updater.svelte', () => ({
 	updaterStore: {
