@@ -8,14 +8,14 @@
 		colorClass = 'bg-emerald-500',
 		icon: Icon = null,
 		status = 'normal'
-	} = $props<{
+	}: {
 		value: number;
 		label: string;
 		sublabel: string;
 		colorClass?: string;
 		icon?: any;
 		status?: 'normal' | 'warning' | 'critical';
-	}>();
+	} = $props();
 
 	const statusColor = $derived(
 		status === 'critical' ? 'bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.5)]' : 

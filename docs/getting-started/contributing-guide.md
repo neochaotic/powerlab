@@ -23,7 +23,7 @@ You don't need to manually start 6 microservices and a UI dev server. We have a 
 ### Prerequisites
 
 - **Go 1.25+**
-- **Node.js 22+**
+- **Node.js 24+**
 - **Docker Engine** (running)
 
 ### 1. Start the Stack

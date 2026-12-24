@@ -1,3 +1,0 @@
-kind: Internal
-body: 'CI: frontend jobs run on Node 22 instead of Node 20. The UI has no committed lockfile and `.npmrc` sets `engine-strict=true`, so a fresh `npm install` failed once a transitive dependency (`hookified@3.3.1`) started requiring Node >= 22.18. Contributor docs now list Node.js 22+.'
-time: 2026-12-24T00:00:00Z
