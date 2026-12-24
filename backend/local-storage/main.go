@@ -22,6 +22,7 @@ import (
 	"github.com/neochaotic/powerlab/backend/common/utils/paths"
 	"github.com/neochaotic/powerlab/backend/local-storage/codegen/message_bus"
 	"github.com/neochaotic/powerlab/backend/local-storage/common"
+	"github.com/neochaotic/powerlab/backend/local-storage/pkg/msgbus"
 	"github.com/neochaotic/powerlab/backend/local-storage/pkg/cache"
 	"github.com/neochaotic/powerlab/backend/local-storage/pkg/config"
 	mergerfspkg "github.com/neochaotic/powerlab/backend/local-storage/pkg/mergerfs"
@@ -340,21 +341,9 @@ func RegMsg() {
 	events = append(events, message_bus.EventType{Name: common.ServiceName + ":merge_status", SourceID: common.ServiceName, PropertyTypeList: []message_bus.PropertyType{}})
 	events = append(events, message_bus.EventType{Name: common.ServiceName + ":storage_status", SourceID: common.ServiceName, PropertyTypeList: []message_bus.PropertyType{}})
 	// register at message bus
-	for i := 0; i < 10; i++ {
-		response, err := service.MyService.MessageBus().RegisterEventTypesWithResponse(context.Background(), events)
-		if err != nil {
-			_log.Error(ctx, "error when trying to register one or more event types - some event type will not be discoverable", err)
-		}
-		if response != nil && response.StatusCode() != http.StatusOK {
-			_log.Error(ctx, "error when trying to register one or more event types - some event type will not be discoverable", nil,
-				slog.String("status", response.Status()),
-				slog.String("body", string(response.Body)))
-		}
-		if response.StatusCode() == http.StatusOK {
-			break
-		}
-		time.Sleep(time.Second)
-	}
+	msgbus.RegisterEventTypesWithRetry(ctx, _log, func(ctx context.Context) (*message_bus.RegisterEventTypesResponse, error) {
+		return service.MyService.MessageBus().RegisterEventTypesWithResponse(ctx, events)
+	}, 10, time.Second)
 	// register at message bus
 	for devtype, eventTypesByAction := range common.EventTypes {
 		response, err := service.MyService.MessageBus().RegisterEventTypesWithResponse(ctx, lo.Values(eventTypesByAction))

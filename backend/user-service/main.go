@@ -22,6 +22,7 @@ import (
 	"github.com/neochaotic/powerlab/backend/common/utils/paths"
 	"github.com/neochaotic/powerlab/backend/user-service/codegen/message_bus"
 	"github.com/neochaotic/powerlab/backend/user-service/common"
+	"github.com/neochaotic/powerlab/backend/user-service/pkg/msgbus"
 	"github.com/neochaotic/powerlab/backend/user-service/pkg/config"
 	"github.com/neochaotic/powerlab/backend/user-service/pkg/sqlite"
 	"github.com/neochaotic/powerlab/backend/user-service/pkg/utils/encryption"
@@ -237,21 +238,9 @@ func main() {
 	var events []message_bus.EventType
 	events = append(events, message_bus.EventType{Name: "powerlab:user:save_config", SourceID: common.SERVICENAME, PropertyTypeList: []message_bus.PropertyType{}})
 	// register at message bus
-	for i := 0; i < 10; i++ {
-		response, err := service.MyService.MessageBus().RegisterEventTypesWithResponse(context.Background(), events)
-		if err != nil {
-			_log.Error(bgCtx, "error when trying to register one or more event types - some event type will not be discoverable", err)
-		}
-		if response != nil && response.StatusCode() != http.StatusOK {
-			_log.Error(bgCtx, "error when trying to register one or more event types - some event type will not be discoverable", nil,
-				slog.String("status", response.Status()),
-				slog.String("body", string(response.Body)))
-		}
-		if response.StatusCode() == http.StatusOK {
-			break
-		}
-		time.Sleep(time.Second)
-	}
+	msgbus.RegisterEventTypesWithRetry(bgCtx, _log, func(ctx context.Context) (*message_bus.RegisterEventTypesResponse, error) {
+		return service.MyService.MessageBus().RegisterEventTypesWithResponse(ctx, events)
+	}, 10, time.Second)
 
 	s := &http.Server{
 		Handler:           wrapWithFoundation(mux),
