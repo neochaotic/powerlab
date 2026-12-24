@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Clock, Wifi, Languages, RefreshCw, Power } from 'lucide-svelte';
-	import { setLocale, getLocale, availableLocales } from '$lib/i18n/index.svelte';
+	import { setLocale, getLocale, availableLocales } from '#lib/i18n/index.svelte.ts';
 
 	interface Props {
 		// Reactive store reading slot — passed as a getter so the parent

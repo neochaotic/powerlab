@@ -6,12 +6,12 @@ import LogsPane from './LogsPane.svelte';
 
 // Mock the logs API module so the component exercises its
 // rendering logic without hitting the network.
-vi.mock('$lib/api/logs', () => ({
+vi.mock('#lib/api/logs.ts', () => ({
 	listLogFiles: vi.fn(),
 	readLogFile: vi.fn()
 }));
 
-import { listLogFiles, readLogFile } from '$lib/api/logs';
+import { listLogFiles, readLogFile } from '#lib/api/logs.ts';
 
 function entry(overrides: Record<string, unknown> = {}) {
 	return {

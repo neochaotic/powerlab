@@ -5,12 +5,12 @@ import AuditPane from './AuditPane.svelte';
 (globalThis as unknown as { __APP_VERSION__: string }).__APP_VERSION__ = 'test';
 
 // Localized mock of the audit API module.
-vi.mock('$lib/api/audit', () => ({
+vi.mock('#lib/api/audit.ts', () => ({
 	getAuditRecent: vi.fn(),
 	getAuditStats: vi.fn()
 }));
 
-import { getAuditRecent, getAuditStats } from '$lib/api/audit';
+import { getAuditRecent, getAuditStats } from '#lib/api/audit.ts';
 
 function rec(overrides: Record<string, unknown> = {}) {
 	return {

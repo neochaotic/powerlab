@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { onDestroy } from 'svelte';
 	import { Activity, Pause, Play, Trash2 } from 'lucide-svelte';
-	import { cn } from '$lib/utils';
-	import { getAuthToken } from '$lib/api/client';
+	import { cn } from '#lib/utils/index.ts';
+	import { getAuthToken } from '#lib/api/client.ts';
 
 	// Per-service journald live stream viewer. Pairs with the backend
 	// SSE endpoint at /v1/logs/services/{service}/stream which spawns

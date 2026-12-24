@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { auth } from '$lib/stores/auth.svelte';
+	import { auth } from '#lib/stores/auth.svelte.ts';
 	import { Lock, Eye, EyeOff, Loader2, ArrowRight } from 'lucide-svelte';
 	import { fade, scale, slide } from 'svelte/transition';
 	import { onMount, onDestroy } from 'svelte';
-	import { t, getLocale } from '$lib/i18n/index.svelte';
+	import { t, getLocale } from '#lib/i18n/index.svelte.ts';
 
 	let username = $state('');
 	let password = $state('');

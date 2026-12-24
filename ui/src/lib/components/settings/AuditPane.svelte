@@ -1,14 +1,14 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { ClipboardList, RefreshCw, Database, AlertCircle, Bug, ChevronRight } from 'lucide-svelte';
-	import { cn } from '$lib/utils';
-	import AsyncBoundary from '$lib/components/ui/AsyncBoundary.svelte';
+	import { cn } from '#lib/utils/index.ts';
+	import AsyncBoundary from '#lib/components/ui/AsyncBoundary.svelte';
 	import {
 		getAuditRecent,
 		getAuditStats,
 		type AuditRecord,
 		type AuditStats
-	} from '$lib/api/audit';
+	} from '#lib/api/audit.ts';
 
 	// Settings → Audit pane. Surfaces the per-service audit log
 	// recorded by the ADR-0033 middleware: who hit what, when,

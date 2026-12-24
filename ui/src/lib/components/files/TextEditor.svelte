@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { readFileContent, updateFileContent, createFileContent, isApiSuccess } from '$lib/api/files';
-	import { toast } from '$lib/stores/toast.svelte';
+	import { readFileContent, updateFileContent, createFileContent, isApiSuccess } from '#lib/api/files.ts';
+	import { toast } from '#lib/stores/toast.svelte.ts';
 	import { onMount, onDestroy } from 'svelte';
 	import { Save, X, Loader2, FileText } from 'lucide-svelte';
-	import { Button } from '$lib/components/ui/button';
+	import { Button } from '#lib/components/ui/button/index.ts';
 	import { fade, scale } from 'svelte/transition';
-	import { t } from '$lib/i18n/index.svelte';
+	import { t } from '#lib/i18n/index.svelte.ts';
 
 	// CodeMirror 6 imports
 	import { EditorView, basicSetup } from 'codemirror';

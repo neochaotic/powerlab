@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { useAppStore } from "$lib/stores/apps.svelte";
-	import { useSystemStore } from "$lib/stores/system.svelte";
+	import { useAppStore } from "#lib/stores/apps.svelte.ts";
+	import { useSystemStore } from "#lib/stores/system.svelte.ts";
 	import { onMount, onDestroy, tick } from "svelte";
 	import { goto } from "$app/navigation";
 	import {
@@ -19,15 +19,15 @@
 		Settings2,
 		X,
 	} from "lucide-svelte";
-	import { cn } from "$lib/utils";
-	import { t } from "$lib/i18n/index.svelte";
-	import ContainerLogs from "$lib/components/apps/ContainerLogs.svelte";
-	import { Button } from "$lib/components/ui/button";
-	import { detectAppSource, appSourceLabel } from "$lib/utils/app-source";
-	import { buildAppURL } from "$lib/utils/app-url";
-	import { useInstallState } from "$lib/stores/install-state.svelte";
-	import InstallingTile from "$lib/components/launchpad/InstallingTile.svelte";
-	import DockerUnavailableBanner from "$lib/components/apps/DockerUnavailableBanner.svelte";
+	import { cn } from "#lib/utils/index.ts";
+	import { t } from "#lib/i18n/index.svelte.ts";
+	import ContainerLogs from "#lib/components/apps/ContainerLogs.svelte";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import { detectAppSource, appSourceLabel } from "#lib/utils/app-source.ts";
+	import { buildAppURL } from "#lib/utils/app-url.ts";
+	import { useInstallState } from "#lib/stores/install-state.svelte.ts";
+	import InstallingTile from "#lib/components/launchpad/InstallingTile.svelte";
+	import DockerUnavailableBanner from "#lib/components/apps/DockerUnavailableBanner.svelte";
 
 	const installState = useInstallState();
 
@@ -332,7 +332,7 @@
 	// ── Actions (from context menu) ────────────────────────────────────────────
 	function openApp(app: { id: string; store_info: { port_map?: string; scheme?: string; index?: string } }) {
 		// Use buildAppURL so the scheme + index handling stays in one
-		// testable place (`$lib/utils/app-url`). CasaOS-curated apps
+		// testable place (`#lib/utils/app-url.ts`). CasaOS-curated apps
 		// with `scheme: https` and the openclaw `?token=casaos` legacy
 		// query are handled there. See #244.
 		const url = buildAppURL(window.location.hostname, app.store_info);

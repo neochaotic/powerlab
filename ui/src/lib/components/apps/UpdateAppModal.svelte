@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { ArrowUpCircle } from 'lucide-svelte';
-	import { Button } from '$lib/components/ui/button';
+	import { Button } from '#lib/components/ui/button/index.ts';
 	import { fade, scale } from 'svelte/transition';
-	import { t } from '$lib/i18n/index.svelte';
+	import { t } from '#lib/i18n/index.svelte.ts';
 
 	interface AppToUpdate {
 		id: string;

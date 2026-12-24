@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Check, Copy } from 'lucide-svelte';
-	import { t } from '$lib/i18n/index.svelte';
+	import { t } from '#lib/i18n/index.svelte.ts';
 
 	interface Props {
 		storagePath: string;

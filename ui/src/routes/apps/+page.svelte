@@ -1,38 +1,38 @@
 <script lang="ts">
 	import { onMount, untrack } from 'svelte';
 	import Fuse from 'fuse.js';
-	import { useAppStore } from '$lib/stores/apps.svelte';
-	import type { ComposeAppStoreInfo } from '$lib/api/apps';
-	import { getStoreAppYaml, installComposeApp, uninstallComposeApp, getComposeAppDiskUsage, updateComposeApp, checkPorts } from '$lib/api/apps';
-	import { getCatalogStatus, setCatalogEnabled } from '$lib/api/catalog';
-	import { getAuthToken } from '$lib/api/client';
-	import ContainerLogs from '$lib/components/apps/ContainerLogs.svelte';
-	import AppMetrics from '$lib/components/apps/AppMetrics.svelte';
-	import { detectAppSource, appSourceLabel } from '$lib/utils/app-source';
-	import { analyzeComposeYaml } from '$lib/utils/composeAnalysis';
-	import InstallProgressBar from '$lib/components/apps/InstallProgressBar.svelte';
-	import InstallModal from '$lib/components/apps/InstallModal.svelte';
-	import LogStreamer from '$lib/components/apps/LogStreamer.svelte';
-	import { useInstallState } from '$lib/stores/install-state.svelte';
+	import { useAppStore } from '#lib/stores/apps.svelte.ts';
+	import type { ComposeAppStoreInfo } from '#lib/api/apps.ts';
+	import { getStoreAppYaml, installComposeApp, uninstallComposeApp, getComposeAppDiskUsage, updateComposeApp, checkPorts } from '#lib/api/apps.ts';
+	import { getCatalogStatus, setCatalogEnabled } from '#lib/api/catalog.ts';
+	import { getAuthToken } from '#lib/api/client.ts';
+	import ContainerLogs from '#lib/components/apps/ContainerLogs.svelte';
+	import AppMetrics from '#lib/components/apps/AppMetrics.svelte';
+	import { detectAppSource, appSourceLabel } from '#lib/utils/app-source.ts';
+	import { analyzeComposeYaml } from '#lib/utils/composeAnalysis.ts';
+	import InstallProgressBar from '#lib/components/apps/InstallProgressBar.svelte';
+	import InstallModal from '#lib/components/apps/InstallModal.svelte';
+	import LogStreamer from '#lib/components/apps/LogStreamer.svelte';
+	import { useInstallState } from '#lib/stores/install-state.svelte.ts';
 
 	const installState = useInstallState();
-	import { Button } from '$lib/components/ui/button';
+	import { Button } from '#lib/components/ui/button/index.ts';
 	import {
 		ArrowLeft, Search, X, Package, Pencil, ArrowUpCircle,
 		Play, Square, Activity, ScrollText, Trash2, ChevronRight, RefreshCw, Plus, Loader2, ArrowRight, Boxes, Minimize2
 	} from 'lucide-svelte';
-	import { cn } from '$lib/utils';
-	import { parseLatestPhase, phaseProgress } from '$lib/utils/install-phase';
-	import { page } from '$app/stores';
+	import { cn } from '#lib/utils/index.ts';
+	import { parseLatestPhase, phaseProgress } from '#lib/utils/install-phase.ts';
+	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
-	import { ui } from '$lib/stores/ui.svelte';
-	import { t } from '$lib/i18n/index.svelte';
-	import ForkAppModal from '$lib/components/apps/ForkAppModal.svelte';
-	import UninstallAppModal from '$lib/components/apps/UninstallAppModal.svelte';
-	import UpdateAppModal from '$lib/components/apps/UpdateAppModal.svelte';
-	import InstallConfirmModal, { type PortChoice } from '$lib/components/apps/InstallConfirmModal.svelte';
-	import DetailModal from '$lib/components/apps/DetailModal.svelte';
-	import DockerUnavailableBanner from '$lib/components/apps/DockerUnavailableBanner.svelte';
+	import { ui } from '#lib/stores/ui.svelte.ts';
+	import { t } from '#lib/i18n/index.svelte.ts';
+	import ForkAppModal from '#lib/components/apps/ForkAppModal.svelte';
+	import UninstallAppModal from '#lib/components/apps/UninstallAppModal.svelte';
+	import UpdateAppModal from '#lib/components/apps/UpdateAppModal.svelte';
+	import InstallConfirmModal, { type PortChoice } from '#lib/components/apps/InstallConfirmModal.svelte';
+	import DetailModal from '#lib/components/apps/DetailModal.svelte';
+	import DockerUnavailableBanner from '#lib/components/apps/DockerUnavailableBanner.svelte';
 
 	const store = useAppStore();
 
@@ -84,7 +84,7 @@
 	let installModalMinimized = $state(false);
 	let compatibilityWarnings = $state<string[]>([]);
 	let isCheckingCompatibility = $state(false);
-	let hasCriticalWarning = $derived(compatibilityWarnings.some(w => w.toLowerCase().includes('critical') || w.toLowerCase().includes('privileged')));
+	let hasCriticalWarning = $derived(compatibilityWarnings.some((w) => w.toLowerCase().includes('critical') || w.toLowerCase().includes('privileged')));
 	let diskUsages = $state<Record<string, number>>({});
 	let confirmingUpdate = $state<any | null>(null);
 
@@ -119,7 +119,7 @@
 	const STATE_KEY = 'powerlab_store_state';
 
 	onMount(async () => {
-		const tabParam = $page.url.searchParams.get('tab');
+		const tabParam = page.url.searchParams.get('tab');
 		if (tabParam === 'installed') currentTab = 'installed';
 
 		// Restore previous search/filter state from sessionStorage.
@@ -134,7 +134,12 @@
 
 		store.fetchAppStore();
 		store.fetchInstalledApps();
-		getCatalogStatus().then(s => { catalogEnabled = s.enabled; }).catch(() => { /* leave optimistic default */ });
+
+		getCatalogStatus().then((s) => {
+			catalogEnabled = s.enabled;
+		}).catch(() => {
+			/* leave optimistic default */
+		});
 	});
 
 	function formatSize(bytes: number) {
@@ -203,12 +208,12 @@
 
 		// Category filter
 		if (activeCategory) {
-			items = items.filter(a => a.category === activeCategory);
+			items = items.filter((a) => a.category === activeCategory);
 		}
 
 		// Fuzzy search
 		if (searchQuery.trim().length >= 2 && fuse) {
-			return fuse.search(searchQuery.trim()).map(r => r.item);
+			return fuse.search(searchQuery.trim()).map((r) => r.item);
 		}
 
 		// Default sort: alphabetical by title
@@ -222,7 +227,11 @@
 	// Unique sorted categories from the catalog
 	const categories = $derived.by(() => {
 		const seen = new Set<string>();
-		store.appStoreCatalog.forEach(a => { if (a.category) seen.add(a.category); });
+
+		store.appStoreCatalog.forEach((a) => {
+			if (a.category) seen.add(a.category);
+		});
+
 		return Array.from(seen).sort();
 	});
 
@@ -291,7 +300,7 @@
 	let portCheckTimer: ReturnType<typeof setTimeout> | null = null;
 
 	// True only when every conflicting port has a free chosen value.
-	const portsResolved = $derived(portChoices.every(p => p.status === 'free'));
+	const portsResolved = $derived(portChoices.every((p) => p.status === 'free'));
 
 	async function requestInstall(storeApp: ComposeAppStoreInfo) {
 		pendingInstallApp = storeApp;
@@ -339,9 +348,7 @@
 	// stale (the suggested port was grabbed by another process between
 	// /ports/check and the user submitting).
 	async function validatePortChoices() {
-		const ports = portChoices
-			.map(c => parseInt(c.chosen, 10))
-			.filter(n => Number.isFinite(n) && n > 0 && n < 65536);
+		const ports = portChoices.map((c) => parseInt(c.chosen, 10)).filter((n) => Number.isFinite(n) && n > 0 && n < 65536);
 
 		// Mark invalid inputs immediately
 		for (const c of portChoices) {
@@ -383,7 +390,7 @@
 			const tries = Array.from({ length: 10 }, (_, i) => base + batch * 10 + i + 1);
 			try {
 				const res = await checkPorts(tries);
-				const free = tries.find(p => res.data?.[String(p)] === true);
+				const free = tries.find((p) => res.data?.[String(p)] === true);
 				if (free) {
 					choice.chosen = String(free);
 					choice.status = 'free';
@@ -553,7 +560,7 @@
 		if (!confirmingUpdate) return;
 		const app = confirmingUpdate;
 		confirmingUpdate = null;
-		
+
 		installingApp = app.store_info;
 		installPhase = 'installing';
 		installModalMinimized = false;
@@ -574,14 +581,14 @@
 
 	async function checkInstallResult(projectId: string) {
 		await store.fetchInstalledApps();
-		const found = store.installedApps.find(a => a.id === projectId);
+		const found = store.installedApps.find((a) => a.id === projectId);
 		if (found) {
 			// Pin the new app to the first slot of the Launchpad's custom order.
 			// Launchpad reads `workload_order` from localStorage on mount.
 			try {
 				const raw = localStorage.getItem('workload_order');
 				const arr: string[] = raw ? JSON.parse(raw) : [];
-				const next = [projectId, ...arr.filter(id => id !== projectId)];
+				const next = [projectId, ...arr.filter((id) => id !== projectId)];
 				localStorage.setItem('workload_order', JSON.stringify(next));
 			} catch { /* ignore quota / parse errors */ }
 
@@ -597,10 +604,8 @@
 			installPhase = 'success';
 		} else {
 			// Pull the most useful line from the SSE log to show as the human error.
-			const lastErrorLine = installLogs
-				.split('\n')
-				.reverse()
-				.find(l => /error|fail|denied|not found|permitted/i.test(l));
+			const lastErrorLine = installLogs.split('\n').reverse().find((l) => (/error|fail|denied|not found|permitted/i).test(l));
+
 			installError = humanizeError(lastErrorLine ?? 'App did not appear in the installed list. It may still be starting — check your Launchpad.');
 			installPhase = 'error';
 		}
@@ -682,11 +687,8 @@
 	}
 </script>
 
-<svelte:head>
-	<title>{t('apps.appStore')} — PowerLab</title>
-</svelte:head>
-
-<svelte:window onkeydown={onGlobalKey} />
+<svelte:head><title>{t('apps.appStore')} — PowerLab</title></svelte:head>
+<svelte:window onkeydown={onGlobalKey}></svelte:window>
 
 <div class="flex h-full flex-col">
 
@@ -1133,10 +1135,10 @@
 	beforeInstallTip={pendingInstallApp?.tips?.before_install ? getTitle(pendingInstallApp.tips.before_install) : ''}
 	isChecking={isCheckingCompatibility}
 	warnings={compatibilityWarnings}
-	{hasCriticalWarning}
+	hasCriticalWarning={hasCriticalWarning}
 	bind:portChoices
-	{portsResolved}
-	{onPortInput}
+	portsResolved={portsResolved}
+	onPortInput={onPortInput}
 	onAutoPick={autoPickPort}
 	onCancel={() => { installPhase = 'idle'; pendingInstallApp = null; }}
 	onConfirm={executeInstall}
@@ -1150,7 +1152,7 @@
 
 <UninstallAppModal
 	open={confirmingUninstall !== null}
-	{deleteData}
+	deleteData={deleteData}
 	onDeleteDataChange={(v) => deleteData = v}
 	onCancel={() => { confirmingUninstall = null; deleteData = false; }}
 	onConfirm={() => handleUninstall(confirmingUninstall!)}

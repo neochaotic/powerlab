@@ -1,0 +1,13 @@
+kind: Security
+body: >-
+  UI moves to SvelteKit 3 and adapter-static 4, which clears the two
+  SvelteKit advisories (open redirect via enhanced form submission, XSS
+  via an untrusted cache-control header in prerendered pages) and the
+  bundled `cookie` advisory, all only fixed in 3.x. Migration done with
+  `sv migrate sveltekit-3`: the config moves from svelte.config.js into
+  the `sveltekit()` Vite plugin, `$lib` imports become `#lib` subpath
+  imports, `$app/stores` becomes `$app/state` and `$app/environment`
+  becomes `$app/env`. The unused adapter-auto and the unused `$components`,
+  `$api`, `$stores` and `$utils` aliases are removed, and the Vitest mocks
+  follow the new module names.
+time: 2026-12-24T09:30:00.000000-03:00

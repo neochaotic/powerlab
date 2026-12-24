@@ -1,11 +1,11 @@
 <script lang="ts">
-    import { getComposeAppStats, type ComposeAppStats } from '$lib/api/apps';
-    import Sparkline from '$lib/components/dashboard/Sparkline.svelte';
+    import { getComposeAppStats, type ComposeAppStats } from '#lib/api/apps.ts';
+    import Sparkline from '#lib/components/dashboard/Sparkline.svelte';
     import { onMount, onDestroy } from 'svelte';
     import { Cpu, HardDrive, Network, X, Activity } from 'lucide-svelte';
-    import { formatSize, formatPercent, cn } from '$lib/utils';
+    import { formatSize, formatPercent, cn } from '#lib/utils/index.ts';
     import { fade, scale } from 'svelte/transition';
-    import { t } from '$lib/i18n/index.svelte';
+    import { t } from '#lib/i18n/index.svelte.ts';
 
     interface Props {
         appId: string;

@@ -7,7 +7,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render } from '@testing-library/svelte';
 import FilePreview from './FilePreview.svelte';
-import type { FileItem } from '$lib/api/files';
+import type { FileItem } from '#lib/api/files.ts';
 
 function item(name: string, type: string | number): FileItem {
 	return {

@@ -1,13 +1,13 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 
-vi.mock('$lib/api/client', () => ({
+vi.mock('#lib/api/client.ts', () => ({
 	api: {
 		get: vi.fn(),
 		put: vi.fn()
 	}
 }));
 
-import { api } from '$lib/api/client';
+import { api } from '#lib/api/client.ts';
 
 beforeEach(() => {
 	vi.resetModules();

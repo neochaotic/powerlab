@@ -18,7 +18,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, fireEvent } from '@testing-library/svelte';
 import FileTable from './FileTable.svelte';
-import type { FileItem } from '$lib/api/files';
+import type { FileItem } from '#lib/api/files.ts';
 
 // Minimal fixture covering all FileItem fields. The trailing fields
 // (sign/thumb/type/date/extensions) are CasaOS legacy carryovers that

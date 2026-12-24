@@ -184,7 +184,7 @@ describe('TextEditor — save success emits toast (#116 regression)', () => {
 		});
 		vi.stubGlobal('fetch', fetchMock);
 
-		const { toast } = await import('$lib/stores/toast.svelte');
+		const { toast } = await import('#lib/stores/toast.svelte.ts');
 		const successSpy = vi.spyOn(toast, 'success');
 
 		const { findByText, getByRole } = render(TextEditor, {
@@ -242,7 +242,7 @@ describe('TextEditor — save success emits toast (#116 regression)', () => {
 		});
 		vi.stubGlobal('fetch', fetchMock);
 
-		const { toast } = await import('$lib/stores/toast.svelte');
+		const { toast } = await import('#lib/stores/toast.svelte.ts');
 		const successSpy = vi.spyOn(toast, 'success');
 
 		const { container, findByText } = render(TextEditor, {

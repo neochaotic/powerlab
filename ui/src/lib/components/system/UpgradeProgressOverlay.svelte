@@ -5,8 +5,8 @@
 -->
 <script lang="ts">
 	import { fade } from 'svelte/transition';
-	import { upgradeProgress } from '$lib/stores/upgradeProgress.svelte';
-	import { t } from '$lib/i18n/index.svelte';
+	import { upgradeProgress } from '#lib/stores/upgradeProgress.svelte.ts';
+	import { t } from '#lib/i18n/index.svelte.ts';
 	import { RefreshCw, CheckCircle2, AlertTriangle } from 'lucide-svelte';
 </script>
 

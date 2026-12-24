@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { auth } from './auth.svelte';
-import { setAuthToken } from '$lib/api/client';
+import { setAuthToken } from '#lib/api/client.ts';
 
 // Force robust localStorage mock
 const mockStorage: Record<string, string> = {};

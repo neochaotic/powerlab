@@ -6,7 +6,7 @@ import CatalogPane from './CatalogPane.svelte';
 
 // Mock the catalog API module so the pane's onMount load() is
 // deterministic without hitting a real backend.
-vi.mock('$lib/api/catalog', () => ({
+vi.mock('#lib/api/catalog.ts', () => ({
 	listCatalogSources: vi.fn(),
 	addCatalogSource: vi.fn(),
 	removeCatalogSource: vi.fn(),
@@ -20,7 +20,7 @@ import {
 	removeCatalogSource,
 	getCatalogStatus,
 	setCatalogEnabled
-} from '$lib/api/catalog';
+} from '#lib/api/catalog.ts';
 
 const CATALOG_SOURCE = 'github.com/neochaotic/powerlab-store';
 

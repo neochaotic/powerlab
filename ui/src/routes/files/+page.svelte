@@ -1,20 +1,20 @@
 <script lang="ts">
-	import { useFileStore } from '$lib/stores/files.svelte';
-	import { renamePath, deletePaths, createFolder, createFile, operateFileOrDir, getDownloadUrl, getDefaultFilesPath } from '$lib/api/files';
-	import type { FileItem } from '$lib/api/files';
-	import { decideOpenAction, isPreviewable as isPreviewableFile } from '$lib/utils/file-open';
-	import { toast } from '$lib/stores/toast.svelte';
-	import Breadcrumbs from '$lib/components/files/Breadcrumbs.svelte';
-	import FileTable from '$lib/components/files/FileTable.svelte';
-	import ContextMenu from '$lib/components/files/ContextMenu.svelte';
-	import Uploader from '$lib/components/files/Uploader.svelte';
-	import TextEditor from '$lib/components/files/TextEditor.svelte';
-	import FilePreview from '$lib/components/files/FilePreview.svelte';
-	import { Button } from '$lib/components/ui/button';
+	import { useFileStore } from '#lib/stores/files.svelte.ts';
+	import { renamePath, deletePaths, createFolder, createFile, operateFileOrDir, getDownloadUrl, getDefaultFilesPath } from '#lib/api/files.ts';
+	import type { FileItem } from '#lib/api/files.ts';
+	import { decideOpenAction, isPreviewable as isPreviewableFile } from '#lib/utils/file-open.ts';
+	import { toast } from '#lib/stores/toast.svelte.ts';
+	import Breadcrumbs from '#lib/components/files/Breadcrumbs.svelte';
+	import FileTable from '#lib/components/files/FileTable.svelte';
+	import ContextMenu from '#lib/components/files/ContextMenu.svelte';
+	import Uploader from '#lib/components/files/Uploader.svelte';
+	import TextEditor from '#lib/components/files/TextEditor.svelte';
+	import FilePreview from '#lib/components/files/FilePreview.svelte';
+	import { Button } from '#lib/components/ui/button/index.ts';
 	import { FolderOpen, Download, Copy, Scissors, ClipboardPaste, Pen, Trash2, Plus, Upload, RefreshCw, FilePlus, FolderPlus } from 'lucide-svelte';
 	import { onMount } from 'svelte';
-	import AppHeader from '$lib/components/layout/AppHeader.svelte';
-	import { t } from '$lib/i18n/index.svelte';
+	import AppHeader from '#lib/components/layout/AppHeader.svelte';
+	import { t } from '#lib/i18n/index.svelte.ts';
 
 	const store = useFileStore();
 

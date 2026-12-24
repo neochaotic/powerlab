@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { useInstallState } from './install-state.svelte';
-import type { ComposeAppStoreInfo } from '$lib/api/apps';
+import type { ComposeAppStoreInfo } from '#lib/api/apps.ts';
 
 const fakeStoreInfo = {
 	store_app_id: 'enclosed',

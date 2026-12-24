@@ -3,11 +3,11 @@
 		RefreshCw, ExternalLink, Sparkles, Container, Zap, Heart,
 		Code2, Info, Scale, Boxes, ShieldCheck
 	} from 'lucide-svelte';
-	import { cn } from '$lib/utils';
-	import { t } from '$lib/i18n/index.svelte';
-	import { updaterStore } from '$lib/stores/updater.svelte';
-	import { upgradeProgress } from '$lib/stores/upgradeProgress.svelte';
-	import { summarizeReleaseNotes } from '$lib/utils/release-notes-summary';
+	import { cn } from '#lib/utils/index.ts';
+	import { t } from '#lib/i18n/index.svelte.ts';
+	import { updaterStore } from '#lib/stores/updater.svelte.ts';
+	import { upgradeProgress } from '#lib/stores/upgradeProgress.svelte.ts';
+	import { summarizeReleaseNotes } from '#lib/utils/release-notes-summary.ts';
 
 	let summaryExpanded = $state(false);
 	const summary = $derived(

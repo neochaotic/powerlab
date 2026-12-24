@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { cn } from '$lib/utils';
-	import type { FileItem } from '$lib/api/files';
+	import { cn } from '#lib/utils/index.ts';
+	import type { FileItem } from '#lib/api/files.ts';
 	import {
 		Folder, File, Image, Video, Music, FileText, Archive,
 		Code, FileCode, Terminal, Disc, Download, ChevronUp, ChevronDown,

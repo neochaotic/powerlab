@@ -1,4 +1,4 @@
-import { generateID } from '$lib/utils/uuid';
+import { generateID } from '#lib/utils/uuid.ts';
 
 export type ToastType = 'success' | 'error' | 'warning' | 'info';
 

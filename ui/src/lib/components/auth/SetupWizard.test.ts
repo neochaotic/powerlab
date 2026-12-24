@@ -19,7 +19,7 @@ import { render, screen, fireEvent } from '@testing-library/svelte';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import SetupWizard from './SetupWizard.svelte';
 
-vi.mock('$lib/stores/auth.svelte', () => ({
+vi.mock('#lib/stores/auth.svelte.ts', () => ({
 	auth: {
 		register: vi.fn(),
 		checkStatus: vi.fn(),

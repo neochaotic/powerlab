@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { CheckCircle2, AlertCircle, Loader2, Minimize2, X, ArrowRight } from 'lucide-svelte';
 	import { fade } from 'svelte/transition';
-	import { t } from '$lib/i18n/index.svelte';
-	import { Button } from '$lib/components/ui/button';
+	import { t } from '#lib/i18n/index.svelte.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
 	import InstallProgressBar from './InstallProgressBar.svelte';
 	import LogStreamer from './LogStreamer.svelte';
-	import type { InstallPhase } from '$lib/utils/install-phase';
+	import type { InstallPhase } from '#lib/utils/install-phase.ts';
 
 	/**
 	 * Shared install-lifecycle modal — Sprint 14 #345.

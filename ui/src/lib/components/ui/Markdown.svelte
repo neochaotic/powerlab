@@ -1,7 +1,7 @@
 <script lang="ts">
     import { marked } from 'marked';
     import DOMPurify from 'dompurify';
-    import { cn } from '$lib/utils';
+    import { cn } from '#lib/utils/index.ts';
 
     interface Props {
         content: string;

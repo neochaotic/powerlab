@@ -20,7 +20,7 @@
  * stay separated.
  */
 
-import type { ComposeAppStoreInfo } from '$lib/api/apps';
+import type { ComposeAppStoreInfo } from '#lib/api/apps.ts';
 
 export type InstallPhase =
 	| 'installing' // HTTP POST in flight

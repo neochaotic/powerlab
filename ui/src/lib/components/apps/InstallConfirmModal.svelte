@@ -9,10 +9,10 @@
 
 <script lang="ts">
 	import { Package, AlertCircle, CheckCircle2, Loader2 } from 'lucide-svelte';
-	import { Button } from '$lib/components/ui/button';
-	import { cn } from '$lib/utils';
-	import { t } from '$lib/i18n/index.svelte';
-	import type { ComposeAppStoreInfo } from '$lib/api/apps';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import { cn } from '#lib/utils/index.ts';
+	import { t } from '#lib/i18n/index.svelte.ts';
+	import type { ComposeAppStoreInfo } from '#lib/api/apps.ts';
 
 	/**
 	 * Store-app install confirmation (#295): first-run tips, compatibility

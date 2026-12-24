@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount, onDestroy } from "svelte";
 	import { fade, slide } from "svelte/transition";
-	import { page } from "$app/stores";
+	import { page } from '$app/state';
 	import {
 		User,
 		Settings,
@@ -22,15 +22,15 @@
 		Sun,
 		Moon,
 	} from "lucide-svelte";
-	import Sparkline from "$lib/components/dashboard/Sparkline.svelte";
-	import MiniProgress from "$lib/components/dashboard/MiniProgress.svelte";
-	import { useSystemStore } from "$lib/stores/system.svelte";
-	import { useAppStore } from "$lib/stores/apps.svelte";
-	import { auth } from "$lib/stores/auth.svelte";
-	import { cn, formatSize } from "$lib/utils";
-	import { ui } from "$lib/stores/ui.svelte";
-	import { t } from "$lib/i18n/index.svelte";
-	import TerminalComponent from "$lib/components/terminal/Terminal.svelte";
+	import Sparkline from "#lib/components/dashboard/Sparkline.svelte";
+	import MiniProgress from "#lib/components/dashboard/MiniProgress.svelte";
+	import { useSystemStore } from "#lib/stores/system.svelte.ts";
+	import { useAppStore } from "#lib/stores/apps.svelte.ts";
+	import { auth } from "#lib/stores/auth.svelte.ts";
+	import { cn, formatSize } from "#lib/utils/index.ts";
+	import { ui } from "#lib/stores/ui.svelte.ts";
+	import { t } from "#lib/i18n/index.svelte.ts";
+	import TerminalComponent from "#lib/components/terminal/Terminal.svelte";
 
 	const store = useSystemStore();
 	const appStore = useAppStore();
@@ -101,7 +101,7 @@
 		{ href: '/docs', icon: BookOpen, label: t('nav.apiDocs'), external: true }
 	];
 
-	const currentPath = $derived($page.url.pathname);
+	const currentPath = $derived(page.url.pathname);
 
 	// Status calculators for Bleeding Edge glow
 	const cpuStatus = $derived.by<"normal" | "warning" | "critical">(() => {
@@ -145,7 +145,7 @@
 <!-- Mobile Menu Trigger -->
 <button
 	class="fixed bottom-6 right-6 z-[60] flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500 text-zinc-950 shadow-[0_8px_32px_rgba(16,185,129,0.4)] lg:hidden transition-transform active:scale-95"
-	onclick={() => (isMobileOpen = !isMobileOpen)}
+	onclick={() => isMobileOpen = !isMobileOpen}
 >
 	{#if isMobileOpen}
 		<X class="h-6 w-6" />
@@ -168,7 +168,7 @@
 		<!-- svelte-ignore a11y_no_static_element_interactions -->
 		<div
 			class="fixed inset-0 z-[-1] bg-black/60 backdrop-blur-sm lg:hidden"
-			onclick={() => (isMobileOpen = false)}
+			onclick={() => isMobileOpen = false}
 		></div>
 	{/if}
 	<!-- Branding Header + Toggle -->
@@ -253,7 +253,7 @@
 		<div class="flex items-center justify-center gap-1 rounded-2xl border border-white/5 bg-white/[0.02] p-1.5">
 			{#each navItems as item}
 				{@const Icon = item.icon}
-				{@const isActive = currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href))}
+				{@const isActive = currentPath === item.href || item.href !== '/' && currentPath.startsWith(item.href)}
 				{@const appCount = item.label === 'Store' ? appStore.installedApps.length : 0}
 
 				<a
@@ -694,7 +694,7 @@
 <!-- Local pty terminal — no SSH modal, no credentials needed -->
 <TerminalComponent
 	bind:isOpen={ui.isTerminalOpen}
-	onClose={() => (ui.isTerminalOpen = false)}
+	onClose={() => ui.isTerminalOpen = false}
 />
 
 <style>

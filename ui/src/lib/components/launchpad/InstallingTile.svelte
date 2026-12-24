@@ -21,7 +21,7 @@
 -->
 <script lang="ts">
 	import { Boxes, X as XIcon, CheckCircle2 } from 'lucide-svelte';
-	import type { InstallStateEntry } from '$lib/stores/install-state.svelte';
+	import type { InstallStateEntry } from '#lib/stores/install-state.svelte.ts';
 
 	let { entry, onclick }: { entry: InstallStateEntry; onclick?: () => void } = $props();
 

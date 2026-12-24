@@ -44,14 +44,14 @@ describe('describeCheckFailure', () => {
 // initiated, so the AboutPane can choose between the loud (manual) and
 // quiet (background) failure paths.
 
-vi.mock('$lib/api/updater', () => ({
+vi.mock('#lib/api/updater.ts', () => ({
 	checkForUpdate: vi.fn(),
 	preflightUpdate: vi.fn(),
 	installUpdate: vi.fn(),
 	getUpgradeStatus: vi.fn()
 }));
 
-import { checkForUpdate } from '$lib/api/updater';
+import { checkForUpdate } from '#lib/api/updater.ts';
 import { updaterStore } from './updater.svelte';
 import { resetUpdaterFailureState } from './updater-failure-state';
 

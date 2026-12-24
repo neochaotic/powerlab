@@ -4,15 +4,15 @@
 		Cpu, MemoryStick, Activity, HardDrive, Thermometer,
 		Server, RefreshCw, PowerOff, Wifi, WifiOff
 	} from 'lucide-svelte';
-	import { useSystemStore } from '$lib/stores/system.svelte';
-	import { putSystemState } from '$lib/api/system';
-	import { toast } from '$lib/stores/toast.svelte';
-	import RadialGauge from '$lib/components/dashboard/RadialGauge.svelte';
-	import Sparkline from '$lib/components/dashboard/Sparkline.svelte';
-	import MiniProgress from '$lib/components/dashboard/MiniProgress.svelte';
-	import { cn } from '$lib/utils';
-	import AppHeader from '$lib/components/layout/AppHeader.svelte';
-	import { t } from '$lib/i18n/index.svelte';
+	import { useSystemStore } from '#lib/stores/system.svelte.ts';
+	import { putSystemState } from '#lib/api/system.ts';
+	import { toast } from '#lib/stores/toast.svelte.ts';
+	import RadialGauge from '#lib/components/dashboard/RadialGauge.svelte';
+	import Sparkline from '#lib/components/dashboard/Sparkline.svelte';
+	import MiniProgress from '#lib/components/dashboard/MiniProgress.svelte';
+	import { cn } from '#lib/utils/index.ts';
+	import AppHeader from '#lib/components/layout/AppHeader.svelte';
+	import { t } from '#lib/i18n/index.svelte.ts';
 
 	const store = useSystemStore();
 

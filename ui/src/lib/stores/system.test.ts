@@ -16,13 +16,13 @@ vi.stubGlobal('localStorage', {
 	key: (i: number) => Object.keys(mockStorage)[i] ?? null
 } as Storage);
 
-vi.mock('$lib/api/system', () => ({
+vi.mock('#lib/api/system.ts', () => ({
 	getSystemUtilization: vi.fn(),
 	getSystemDisk: vi.fn(),
 	getStorageDevices: vi.fn()
 }));
 
-import * as systemApi from '$lib/api/system';
+import * as systemApi from '#lib/api/system.ts';
 
 beforeEach(() => {
 	vi.resetModules();

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount, onDestroy } from 'svelte';
-	import AsyncBoundary from '$lib/components/ui/AsyncBoundary.svelte';
+	import AsyncBoundary from '#lib/components/ui/AsyncBoundary.svelte';
 	import {
 		Activity,
 		RefreshCw,
@@ -11,7 +11,7 @@
 		CircleDot,
 		WifiOff
 	} from 'lucide-svelte';
-	import { cn } from '$lib/utils';
+	import { cn } from '#lib/utils/index.ts';
 	import {
 		listPowerLabServices,
 		restartPowerLabService,
@@ -20,7 +20,7 @@
 		shutdownHost,
 		type ServiceState,
 		type ServiceEnabledState
-	} from '$lib/api/power';
+	} from '#lib/api/power.ts';
 
 	// Settings → Power pane (#260).
 	//

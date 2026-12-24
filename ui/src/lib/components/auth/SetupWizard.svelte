@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { auth, type RegisterResult } from '$lib/stores/auth.svelte';
+	import { auth, type RegisterResult } from '#lib/stores/auth.svelte.ts';
 	import { User, Lock, Rocket, ShieldCheck, ArrowRight, Loader2, Server, Check } from 'lucide-svelte';
-	import { t } from '$lib/i18n/index.svelte';
+	import { t } from '#lib/i18n/index.svelte.ts';
 	import { fade, fly, scale } from 'svelte/transition';
 	import { onMount } from 'svelte';
 

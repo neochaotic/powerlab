@@ -20,7 +20,7 @@ import {
 	type MountInfo,
 	type PhysicalDisk,
 	type StorageDevice
-} from '$lib/api/system';
+} from '#lib/api/system.ts';
 
 let utilization = $state<SystemUtilization | null>((() => {
 	if (typeof localStorage === 'undefined') return null;

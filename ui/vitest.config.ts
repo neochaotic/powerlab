@@ -7,10 +7,9 @@ export default defineConfig({
 	resolve: {
 		conditions: ['browser'],
 		alias: {
-			$lib: resolve('./src/lib'),
-			'$app/stores': resolve('./src/lib/__mocks__/app-stores.ts'),
+			'$app/state': resolve('./src/lib/__mocks__/app-state.ts'),
 			'$app/navigation': resolve('./src/lib/__mocks__/app-navigation.ts'),
-			'$app/environment': resolve('./src/lib/__mocks__/app-environment.ts')
+			'$app/env': resolve('./src/lib/__mocks__/app-env.ts')
 		}
 	},
 	test: {

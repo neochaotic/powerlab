@@ -1,9 +1,9 @@
 <script lang="ts">
-	import type { ComposeAppWithStoreInfo, ComposeAppStoreInfo } from '$lib/api/apps';
-	import { Button } from '$lib/components/ui/button';
-	import { cn } from '$lib/utils';
+	import type { ComposeAppWithStoreInfo, ComposeAppStoreInfo } from '#lib/api/apps.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import { cn } from '#lib/utils/index.ts';
 	import { ScrollText, Trash2, Download, Package, Settings, Pencil, Activity } from 'lucide-svelte';
-	import { detectAppSource, appSourceLabel, appSourceUpstreamURL } from '$lib/utils/app-source';
+	import { detectAppSource, appSourceLabel, appSourceUpstreamURL } from '#lib/utils/app-source.ts';
 	import { goto } from '$app/navigation';
 
 	interface Props {
