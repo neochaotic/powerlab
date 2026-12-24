@@ -1,0 +1,3 @@
+kind: Changed
+body: 'App Store — Home Assistant no longer runs in privileged mode. It keeps host networking for device discovery and gets only `NET_ADMIN`/`NET_RAW` plus a read-only `/run/dbus` mount for Bluetooth; USB radios are attached through Fork as Custom App. Adds a 60 s stop grace period, an install tip, the `docs/operations/home-assistant.md` guide and ADR-0051.'
+time: 2026-12-24T00:00:00Z

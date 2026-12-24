@@ -337,6 +337,11 @@ func cleanup(workDir string) {
 // multiple protocols (e.g. AdGuard publishes 53/tcp + 53/udp), the remap is
 // applied as a group — they always share the same new port to preserve the
 // service convention (DNS etc.).
+//
+// Services with network_mode: host are skipped. Docker discards published
+// ports in host mode, so the app always listens on its own port; rewriting
+// the published value (and x-casaos.port_map with it) would only point the
+// "Open UI" button and the health check at a port nobody listens on.
 func autoRemapPorts(app *ComposeApp) map[string]string {
 	type portRef struct {
 		svcKey string // key into app.Services (compose-go v2 map, keyed by service name)
@@ -348,6 +353,9 @@ func autoRemapPorts(app *ComposeApp) map[string]string {
 	// a single remap decision (so TCP/UDP pairs migrate together).
 	groups := map[string][]portRef{}
 	for i, svc := range app.Services {
+		if svc.NetworkMode == "host" {
+			continue
+		}
 		for j, p := range svc.Ports {
 			if p.Published == "" {
 				continue

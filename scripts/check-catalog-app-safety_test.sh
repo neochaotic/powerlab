@@ -22,10 +22,16 @@ pass_count=0
 #   $2 = expected exit code (0=pass, 1=fail)
 #   $3 = expected substring in output when failing (empty for clean fixtures)
 #   stdin = compose YAML body
+#   $4 = optional app id: the fixture is written to <tmp>/<id>/ so
+#        rules keyed on the app directory name (allowlists) apply
 assert_safety() {
-  local name="$1" want_exit="$2" want_substr="$3"
+  local name="$1" want_exit="$2" want_substr="$3" app_id="${4:-}"
   local fixture_dir
   fixture_dir="$(mktemp -d -p "$FIXTURES_DIR")"
+  if [[ -n "$app_id" ]]; then
+    fixture_dir="$fixture_dir/$app_id"
+    mkdir -p "$fixture_dir"
+  fi
   cat > "$fixture_dir/docker-compose.yml"
 
   local out exit_code=0
@@ -98,6 +104,38 @@ services:
   web:
     image: nginx
     network_mode: host
+EOF
+
+# ADR-0051: Home Assistant is the one app allowed on the host network.
+assert_safety "network_mode: host allowed for homeassistant" 0 "" homeassistant <<'EOF'
+name: homeassistant
+services:
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:2026.12.3
+    network_mode: host
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    volumes:
+      - /DATA/PowerLabAppData/homeassistant/config:/config
+      - /run/dbus:/run/dbus:ro
+EOF
+
+assert_safety "network_mode: host still rejected for other apps" 1 "network_mode" jellyfin <<'EOF'
+name: jellyfin
+services:
+  jellyfin:
+    image: jellyfin/jellyfin
+    network_mode: host
+EOF
+
+assert_safety "allowlist covers only host network, not privileged" 1 "privileged" homeassistant <<'EOF'
+name: homeassistant
+services:
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:2026.12.3
+    network_mode: host
+    privileged: true
 EOF
 
 assert_safety "pid: host rejected" 1 "pid" <<'EOF'

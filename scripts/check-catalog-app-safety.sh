@@ -7,6 +7,7 @@
 #   - privileged: true                    — full host access
 #   - /var/run/docker.sock mount          — container can control Docker
 #   - network_mode: host                  — bypass network namespace
+#                                           (per-app allowlist below, ADR-0051)
 #   - pid: host / ipc: host               — bypass process/IPC isolation
 #   - cap_add: ALL / SYS_ADMIN            — kernel-equivalent privileges
 #   - bind-mount of system paths (/etc, /var/lib, /usr, /root)
@@ -40,6 +41,22 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CATALOG_DIR="$REPO_ROOT/community-catalog/Apps"
 STRICT="${POWERLAB_CATALOG_SAFETY_STRICT:-0}"
 
+# Per-app exceptions to the network_mode: host rule, keyed by the app's
+# directory name (Apps/<id>/docker-compose.yml). Each entry needs an ADR.
+#   homeassistant — local discovery (mDNS/SSDP/HomeKit/DHCP) needs the
+#                   host network; see docs/decisions/0051.
+# Keep in sync with HOST_NETWORK_ALLOWLIST in powerlab-store's
+# scripts/validate.py and scripts/check-safety.sh.
+HOST_NETWORK_ALLOWLIST=(homeassistant)
+
+host_network_allowed() {
+  local app_id="$1" a
+  for a in "${HOST_NETWORK_ALLOWLIST[@]}"; do
+    [[ "$a" == "$app_id" ]] && return 0
+  done
+  return 1
+}
+
 # scan_file inspects one compose file and writes "<file>:<reason>"
 # lines for every rejection trigger. Caller decides how to aggregate.
 scan_file() {
@@ -56,8 +73,10 @@ scan_file() {
     echo "$relpath: /var/run/docker.sock mount is not allowed (container could control Docker)"
   fi
 
-  # network_mode: host (with optional surrounding quotes)
-  if grep -qE "^[[:space:]]*network_mode:[[:space:]]*['\"]?host['\"]?[[:space:]]*\$" "$f"; then
+  # network_mode: host (with optional surrounding quotes), unless the
+  # app is on the per-app allowlist above.
+  if grep -qE "^[[:space:]]*network_mode:[[:space:]]*['\"]?host['\"]?[[:space:]]*\$" "$f" \
+    && ! host_network_allowed "$(basename "$(dirname "$f")")"; then
     echo "$relpath: network_mode: host is not allowed (bypasses network namespace)"
   fi
 
