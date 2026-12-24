@@ -8,6 +8,8 @@ Home Assistant is an open source home automation platform that runs locally. It 
 
 **Permissions:** no privileged mode. The container gets `NET_ADMIN` and `NET_RAW` plus a read-only view of the host D-Bus, which the Bluetooth integration needs.
 
+**Bluetooth:** the host must run BlueZ (`sudo apt install bluez`, with the `bluetooth` service enabled).
+
 **USB radios (Zigbee, Z-Wave, Thread):** not mapped by default, because the device path differs on every machine. Use "Fork as Custom App" and add the stick under Devices with its `/dev/serial/by-id/...` path.
 
 **Add-ons:** the Apps (add-ons) store is only available on Home Assistant OS. Install companion services, such as an MQTT broker, as separate PowerLab apps.
