@@ -355,3 +355,24 @@ func TestRewriteAppDataPathsToCanonical_IgnoresNonBindVolumes(t *testing.T) {
 	rewriteAppDataPathsToCanonical(app, "/DATA")
 	assert.Equal(t, onlySvc(app).Volumes[0].Source, "/DATA/AppData/named", "non-bind not rewritten")
 }
+
+// Host-network apps (Home Assistant) listen on their own port no matter
+// what `published` says, so a conflict must not rewrite it: the remapped
+// port would break the "Open UI" link and the health check.
+func TestAutoRemapPorts_HostNetworkIsLeftAlone(t *testing.T) {
+	taken := findFreePort(t, "tcp")
+	close := occupyTCP(t, taken)
+	defer close()
+
+	app := makeApp("host-net",
+		struct{ pub, proto string }{strconv.Itoa(taken), "tcp"},
+	)
+	svc := app.Services["svc"]
+	svc.NetworkMode = "host"
+	app.Services["svc"] = svc
+
+	remap := autoRemapPorts(app)
+
+	assert.Equal(t, len(remap), 0, "host-network services must not be remapped")
+	assert.Equal(t, onlySvc(app).Ports[0].Published, strconv.Itoa(taken))
+}

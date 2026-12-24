@@ -9,12 +9,30 @@ services:
         published: "8123"
         protocol: tcp
     restart: unless-stopped
-    privileged: true
+    # Home Assistant needs time to flush its database and state on stop.
+    stop_grace_period: 60s
+    # Host networking is required for local discovery (mDNS/zeroconf,
+    # SSDP, HomeKit, Chromecast, DHCP). Multicast does not cross the
+    # Docker bridge. Published ports are ignored in this mode; the
+    # entry above only tells PowerLab which port the UI listens on.
     network_mode: host
+    # Instead of privileged: true, grant only what the Bluetooth
+    # integration documents as required (adapter management API).
+    # USB radios (Zigbee, Z-Wave, Thread) are mapped per host under
+    # `devices:` via "Fork as Custom App", e.g.
+    # /dev/serial/by-id/usb-...:/dev/ttyUSB0
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
     volumes:
       - type: bind
         source: /DATA/AppData/homeassistant/config
         target: /config
+      # Host D-Bus, read-only: required by the Bluetooth integration.
+      - type: bind
+        source: /run/dbus
+        target: /run/dbus
+        read_only: true
 
 x-casaos:
   title:
@@ -27,6 +45,9 @@ x-casaos:
   category: Home Automation
   tagline:
     en_us: Open source home automation that puts local control and privacy first.
+  tips:
+    before_install:
+      en_us: Linux only (host networking does not work on Docker Desktop). Runs Home Assistant Container, so the Apps (add-ons) store is not available; install companion services such as an MQTT broker as separate PowerLab apps. To use a Zigbee, Z-Wave or Thread USB stick, follow the PowerLab Home Assistant guide (Fork as Custom App, then add the stick under Devices using its /dev/serial/by-id/ path).
   web: "8123"
   index: /
   main: homeassistant

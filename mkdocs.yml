@@ -164,6 +164,7 @@ nav:
   - Apps:
       - How the catalogue works: architecture/community-catalog.md
       - Compose conventions: concepts/compose-conventions.md
+      - Home Assistant: operations/home-assistant.md
   - AI / MCP:
       - Overview + architecture: concepts/mcp-server.md
       - Operator quickstart: operations/mcp-quickstart.md

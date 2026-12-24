@@ -1,0 +1,3 @@
+kind: Fixed
+body: 'Port auto-remap no longer rewrites the published port of `network_mode: host` services. Docker ignores published ports in host mode, so the remap only broke the "Open UI" link and the health check (e.g. Home Assistant on 8123).'
+time: 2026-12-24T00:00:00Z
