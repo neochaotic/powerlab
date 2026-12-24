@@ -26,6 +26,7 @@ Each grant has a different justification:
 
 - **Positive:** Discovery works. The container no longer has full access to every host device and kernel interface.
 - **Positive:** Bluetooth runs in full mode instead of the degraded mode Home Assistant falls back to without the management API.
+- **Negative (found in testing on Ubuntu 24.04, 2026-12-24):** the grants above are necessary but not sufficient for Bluetooth. The host must run BlueZ, and Docker's `docker-default` AppArmor profile denies the container's D-Bus calls, so Bluetooth stays off on hosts that enforce it. The entry keeps the default profile rather than `apparmor:unconfined`; operators who accept the trade-off can add it through Fork as Custom App (see the guide).
 - **Negative:** USB radios need a manual fork after install. Editing devices of a store app in place, or a device picker in the install flow, is a possible follow-up.
 - **Negative:** Linux only. Host networking does not work on Docker Desktop (macOS/Windows), and the UI already warns about it.
 - **Neutral:** `store/Apps` is not shipped in the package; users get the app from `neochaotic/powerlab-store` via `community-catalog/`. That entry pins a version tag plus digest (for example `2026.12.3@sha256:…`), which is also what makes the update check work: only `latest` gets a digest comparison (`NeedCheckDigestTags`), so a `stable` tag would never show an update. The store's safety gates need the same per-app host-network exception.

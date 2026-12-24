@@ -1,0 +1,3 @@
+kind: Fixed
+body: 'Home Assistant guide and install tip: Bluetooth needs BlueZ on the host, and Docker''s default AppArmor profile blocks its D-Bus calls on Ubuntu. Documents how to check, the opt-in unconfined fork, and the ESPHome Bluetooth proxy alternative. ADR-0051 records the finding.'
+time: 2026-12-24T12:45:00Z
