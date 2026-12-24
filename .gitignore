@@ -17,7 +17,6 @@ dist/
 .env
 .env.*
 !.env.example
-package-lock.json
 ui/test-results/
 ui/playwright-report/
 

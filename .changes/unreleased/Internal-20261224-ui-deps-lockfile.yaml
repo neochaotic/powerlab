@@ -1,0 +1,11 @@
+kind: Internal
+body: >-
+  UI dependencies bumped to their latest minor/patch releases (Svelte 5.63,
+  SvelteKit 2.70, Vite 8.4, Tailwind 4.3, Playwright 1.66, ESLint 10.17,
+  CodeMirror, bits-ui, DOMPurify 3.5 and others), and ui/package-lock.json
+  is now committed: CI installs with `npm ci` and caches the tree, so a
+  run no longer picks up whatever was published since the last one. The
+  GitHub Actions used by the workflows move to their current majors
+  (checkout v7, setup-node v7, setup-go v7, upload/download-artifact,
+  setup-python, Pages and Docker actions).
+time: 2026-12-24T09:00:00.000000-03:00
