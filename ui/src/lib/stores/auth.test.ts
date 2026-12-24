@@ -4,14 +4,14 @@ import { setAuthToken } from '$lib/api/client';
 
 // Force robust localStorage mock
 const mockStorage: Record<string, string> = {};
-global.localStorage = {
+vi.stubGlobal('localStorage', {
 	getItem: vi.fn((key: string) => mockStorage[key] || null),
 	setItem: vi.fn((key: string, value: string) => { mockStorage[key] = value; }),
 	removeItem: vi.fn((key: string) => { delete mockStorage[key]; }),
 	clear: vi.fn(() => { for (const key in mockStorage) delete mockStorage[key]; }),
 	length: 0,
 	key: (i: number) => Object.keys(mockStorage)[i] || null
-} as any;
+} as any);
 
 // Helper to mock fetch with typed response
 function mockFetch(data: any, ok = true, status = 200) {

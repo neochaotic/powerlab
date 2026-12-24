@@ -1,5 +1,5 @@
 <script lang="ts">
-	import yaml from 'js-yaml';
+	import * as yaml from 'js-yaml';
 	import { Box, Server, Plug, HardDrive, AlertCircle } from 'lucide-svelte';
 
 	/**

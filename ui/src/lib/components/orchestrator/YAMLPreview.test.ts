@@ -78,7 +78,7 @@ describe('YAMLPreview', () => {
 	});
 
 	it('renders parse error for malformed YAML', () => {
-		render(YAMLPreview, { props: { yaml: ': : :' } });
+		render(YAMLPreview, { props: { yaml: 'services: [unclosed' } });
 		const err = screen.getByTestId('yaml-preview-parse-error');
 		expect(err).toBeTruthy();
 	});

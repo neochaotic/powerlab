@@ -17,7 +17,7 @@
 		installComposeApp
 	} from '$lib/api/apps';
 	import { ENDPOINTS } from '$lib/api/endpoints';
-	import yaml from 'js-yaml';
+	import * as yaml from 'js-yaml';
 	import { deletePowerLabExtProperty } from '$lib/utils/compose-extension';
 	import ComposeForm from '$lib/components/orchestrator/ComposeForm.svelte';
 	import InstallModal from '$lib/components/apps/InstallModal.svelte';

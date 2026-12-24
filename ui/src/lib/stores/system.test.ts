@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 
 const mockStorage: Record<string, string> = {};
-global.localStorage = {
+vi.stubGlobal('localStorage', {
 	getItem: vi.fn((key: string) => mockStorage[key] ?? null),
 	setItem: vi.fn((key: string, value: string) => {
 		mockStorage[key] = value;
@@ -14,7 +14,7 @@ global.localStorage = {
 	}),
 	length: 0,
 	key: (i: number) => Object.keys(mockStorage)[i] ?? null
-} as Storage;
+} as Storage);
 
 vi.mock('$lib/api/system', () => ({
 	getSystemUtilization: vi.fn(),
