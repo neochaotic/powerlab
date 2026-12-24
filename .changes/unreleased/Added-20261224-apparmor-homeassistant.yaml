@@ -1,0 +1,3 @@
+kind: Added
+body: 'Home Assistant Bluetooth works on Ubuntu without disabling AppArmor. The installer ships and loads a `powerlab-homeassistant` AppArmor profile (Docker''s default plus D-Bus access to BlueZ only) when AppArmor is enabled, and app-management applies a requested AppArmor profile only when it is loaded on the host, so the app still starts elsewhere. Guide and ADR-0051 updated.'
+time: 2026-12-24T23:00:00Z

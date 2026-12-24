@@ -313,6 +313,16 @@ if [[ -d "$ROOT/scripts/shell" ]]; then
   log "  bundled shell helpers ($(ls "$STAGE/shell" 2>/dev/null | wc -l | tr -d ' ') files)"
 fi
 
+# ─── 3.4.1. Bundle AppArmor profiles (ADR-0051) ──────────────────────────
+# Profiles for catalog apps that need more than docker-default allows
+# (powerlab-homeassistant: D-Bus to BlueZ for Bluetooth). install.sh
+# loads them only when the host has AppArmor enabled.
+if [[ -d "$ROOT/scripts/apparmor" ]]; then
+  mkdir -p "$STAGE/apparmor"
+  cp "$ROOT/scripts/apparmor"/powerlab-* "$STAGE/apparmor/"
+  log "  bundled AppArmor profiles ($(ls "$STAGE/apparmor" | wc -l | tr -d ' ') files)"
+fi
+
 # ─── 3.5. Bundle community catalog (Umbrel-sync output) ──────────────────
 # Pre-populated by .github/workflows/sync-umbrel-catalog.yml weekly. We
 # ship whatever's in the repo's community-catalog/ dir into the tarball
@@ -931,6 +941,26 @@ if [[ -d "$HERE/shell" ]]; then
   install -m 0755 "$HERE/shell/"*.sh /usr/share/powerlab/shell/ 2>/dev/null || true
 fi
 
+# Install and load AppArmor profiles for catalog apps (ADR-0051).
+# Only when the kernel has AppArmor enabled and apparmor_parser exists;
+# elsewhere app-management simply doesn't apply them. Best-effort: a
+# profile that fails to load leaves the app on Docker's default.
+if [[ -d "$HERE/apparmor" ]]; then
+  if [[ "$(cat /sys/module/apparmor/parameters/enabled 2>/dev/null)" == "Y" ]] && command -v apparmor_parser >/dev/null 2>&1; then
+    echo "[powerlab-install] Installing AppArmor profiles to /etc/apparmor.d..."
+    for profile in "$HERE/apparmor/"powerlab-*; do
+      [[ -f "$profile" ]] || continue
+      dest="/etc/apparmor.d/$(basename "$profile")"
+      install -m 0644 "$profile" "$dest"
+      if ! apparmor_parser -r -W "$dest"; then
+        echo "[powerlab-install] WARN: could not load AppArmor profile $(basename "$profile"); apps that use it fall back to Docker's default profile" >&2
+      fi
+    done
+  else
+    echo "[powerlab-install] AppArmor not enabled on this host; skipping PowerLab AppArmor profiles."
+  fi
+fi
+
 # Install OpenAPI specs under /usr/share/powerlab/openapi/. ADR-0044:
 # powerlab-mcp's docs:// resource family serves these to the agent so
 # it can self-discover the PowerLab API surface — same specs the
@@ -1334,6 +1364,13 @@ for svc in "${SERVICES[@]}"; do
   rm -f "/etc/systemd/system/powerlab-$svc.service"
 done
 systemctl daemon-reload
+
+echo "[powerlab-uninstall] Removing PowerLab AppArmor profiles..."
+for profile in /etc/apparmor.d/powerlab-*; do
+  [[ -f "$profile" ]] || continue
+  apparmor_parser -R "$profile" 2>/dev/null || true
+  rm -f "$profile"
+done
 
 echo "[powerlab-uninstall] Removing binaries and static UI..."
 rm -f /usr/bin/powerlab-*

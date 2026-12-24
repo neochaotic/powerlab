@@ -22,22 +22,31 @@ Configuration lives in `/DATA/PowerLabAppData/homeassistant/config`. It is inclu
 | `network_mode: host` | Device discovery (mDNS, SSDP, HomeKit, Chromecast, DHCP) needs the host's network. |
 | `cap_add: NET_ADMIN, NET_RAW` | Required by the Bluetooth integration to manage the adapter. |
 | `/run/dbus` (read-only) | Bluetooth talks to the host's BlueZ over D-Bus. |
-
-The container keeps Docker's default AppArmor profile. On Ubuntu that profile blocks Bluetooth, see below.
+| AppArmor profile `powerlab-homeassistant` | Docker's default profile plus D-Bus access to BlueZ only. Applied when the host has AppArmor; see below. |
 
 The app does **not** run in privileged mode. See [ADR-0051](../decisions/0051-home-assistant-host-network-exception.md).
 
 ## Bluetooth and AppArmor
 
-On hosts that enforce Docker's default AppArmor profile (`docker-default`), such as Ubuntu 24.04, the profile denies the container's D-Bus calls to BlueZ. Bluetooth then stays off, and the kernel log shows lines like:
+Docker confines every container with its default AppArmor profile, `docker-default`. On hosts where AppArmor also mediates D-Bus, such as Ubuntu 24.04, that profile denies every D-Bus call, so Home Assistant cannot reach BlueZ and Bluetooth stays off.
 
-```text
-apparmor="DENIED" operation="dbus_method_call" ... member="Hello" ... label="docker-default"
+PowerLab ships its own profile for this app, `powerlab-homeassistant`. It is `docker-default` with one addition: the container may talk to BlueZ (`org.bluez`) on the system bus and receive its signals. Every other system service on D-Bus (systemd, NetworkManager, logind and so on) stays out of reach, and all of `docker-default`'s other restrictions still apply.
+
+How it is applied:
+
+- The installer copies the profile to `/etc/apparmor.d/powerlab-homeassistant` and loads it, but only when AppArmor is enabled on the host. AppArmor loads it again on every boot.
+- The app asks for it with `security_opt: [apparmor=powerlab-homeassistant]`. When the profile is not loaded, for example on a host without AppArmor, PowerLab leaves the option out and Docker uses its default profile, so the app still starts.
+
+Check that it is active:
+
+```bash
+sudo aa-status | grep powerlab-homeassistant          # profile loaded
+docker inspect homeassistant --format '{{.AppArmorProfile}}'   # should print powerlab-homeassistant
 ```
 
-Check with `sudo journalctl -k | grep -i 'apparmor.*dbus'`. Debian and Raspberry Pi OS usually do not enforce AppArmor for Docker and are not affected.
+If the container shows `docker-default`, the profile was not loaded when the container was created. Load it with `sudo apparmor_parser -r -W /etc/apparmor.d/powerlab-homeassistant`, then reinstall the app without deleting app data (or rerun the PowerLab installer). Denials still show up in the kernel log, `sudo journalctl -k | grep -i 'apparmor.*denied'`; a line with `profile="powerlab-homeassistant"` names a D-Bus call the profile does not allow, which is worth reporting.
 
-The catalog entry does not change this, because the only one-line fix, running the container with `security_opt: [apparmor:unconfined]`, removes AppArmor confinement from an app that already shares the host network. If you accept that trade-off on your own host, add it through **Fork as Custom App** (same steps as for USB sticks below). Otherwise, use a Bluetooth proxy instead of a local adapter: an ESPHome Bluetooth proxy on an ESP32 works over the network and needs no host access.
+If you cannot use a local adapter at all, an ESPHome Bluetooth proxy on an ESP32 works over the network and needs no host access.
 
 ## Zigbee, Z-Wave and Thread USB sticks
 
@@ -63,5 +72,5 @@ Home Assistant's Apps store (formerly add-ons) needs the Supervisor, which only 
 ## Troubleshooting
 
 - **Devices are not discovered:** check that the container runs with host networking (`docker inspect homeassistant --format '{{.HostConfig.NetworkMode}}'` should print `host`) and that the host firewall allows multicast (UDP 5353 and 1900) on the LAN.
-- **"Missing required permissions for Bluetooth management" in the log:** check, in order: BlueZ is running on the host (`systemctl status bluetooth`); AppArmor is not blocking D-Bus (see [Bluetooth and AppArmor](#bluetooth-and-apparmor)); the container has the capabilities (`docker inspect homeassistant --format '{{.HostConfig.CapAdd}}'` should list `NET_ADMIN` and `NET_RAW`). If they are missing, the container was created by an older PowerLab version: reinstall the app without deleting app data.
+- **"Missing required permissions for Bluetooth management" in the log:** check, in order: BlueZ is running on the host (`systemctl status bluetooth`); the container runs with the `powerlab-homeassistant` AppArmor profile (see [Bluetooth and AppArmor](#bluetooth-and-apparmor)); the container has the capabilities (`docker inspect homeassistant --format '{{.HostConfig.CapAdd}}'` should list `NET_ADMIN` and `NET_RAW`). If they are missing, the container was created by an older PowerLab version: reinstall the app without deleting app data.
 - **Port 8123 already in use:** stop whatever holds the port (often an older Home Assistant container started outside PowerLab) and start the app again.
