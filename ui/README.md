@@ -16,7 +16,7 @@ The web interface for PowerLab — a SvelteKit single-page application built wit
 
 ### Prerequisites
 
-- Node.js 20+
+- Node.js 22+
 - `npm`
 
 ### Development

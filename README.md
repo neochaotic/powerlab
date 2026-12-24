@@ -278,7 +278,7 @@ For real production, install on Linux instead.
 
 <br>
 
-Requires **Go 1.25+**, **Node.js 20+**, **Docker Engine**.
+Requires **Go 1.25+**, **Node.js 22+**, **Docker Engine**.
 
 ```bash
 git clone https://github.com/neochaotic/powerlab.git
