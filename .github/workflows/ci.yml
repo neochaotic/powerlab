@@ -43,7 +43,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
 
       - name: Install dependencies
         working-directory: ui
@@ -133,7 +133,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
 
       - name: Install dependencies
         working-directory: ui
@@ -184,7 +184,7 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@v6
         with:
-          go-version: '1.25'
+          go-version: '1.27'
           cache-dependency-path: backend/${{ matrix.service }}/go.sum
 
       # local-storage uses bazil.org/fuse + Linux extended attribute syscalls;
@@ -273,7 +273,7 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@v6
         with:
-          go-version: '1.25'
+          go-version: '1.27'
           cache-dependency-path: backend/${{ matrix.service }}/go.sum
 
       - name: Install fuse (local-storage only)
@@ -296,12 +296,11 @@ jobs:
           # baseline in scripts/deadcode-baseline/<svc>.txt. ADR-0037
           # explains why we abandoned the zero-strict goal.
           POWERLAB_DEADCODE_MODE: 'delta'
-          # Pinned, not the script's default @latest: x/tools v0.50.0+
-          # requires Go >= 1.26, and on Go 1.25 `go run ...@latest` fails.
-          # check-deadcode.sh swallows that error (`|| true`) and counts 0
-          # findings, so the gate silently passed without running.
-          # v0.49.0 is the newest x/tools whose go.mod is `go 1.25.0`.
-          POWERLAB_DEADCODE_VERSION: 'v0.49.0'
+          # Pinned, not the script's default @latest: check-deadcode.sh
+          # swallows a failed `go run` (`|| true`) and counts 0 findings, so
+          # an x/tools release that needs a newer Go than the go-version
+          # above would silently pass the gate. Bump with the go-version.
+          POWERLAB_DEADCODE_VERSION: 'v0.54.0'
 
   # ─────────────────────────────────────────────────────────────────────
   # golangci-lint (ADR-0040, #598). Runs the 8-linter set from
@@ -312,8 +311,8 @@ jobs:
   # once its existing findings are cleared.
   #
   # Version pinned (not `latest`) so a new golangci-lint release cannot
-  # change results under us; v2.14.0 is built with a Go newer than the
-  # modules' go 1.25 directive, which golangci-lint requires.
+  # change results under us; v2.16.0 is built with a Go at least as new
+  # as the modules' go 1.27 directive, which golangci-lint requires.
   # ─────────────────────────────────────────────────────────────────────
   backend-lint:
     name: Backend lint (${{ matrix.service }})
@@ -337,7 +336,7 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@v6
         with:
-          go-version: '1.25'
+          go-version: '1.27'
           cache-dependency-path: backend/${{ matrix.service }}/go.sum
 
       - name: Install fuse (local-storage only)
@@ -359,7 +358,7 @@ jobs:
         continue-on-error: true
         uses: golangci/golangci-lint-action@v9
         with:
-          version: v2.14.0
+          version: v2.16.0
           working-directory: backend/${{ matrix.service }}
           args: --config=../../.golangci.yml --timeout=5m ./...
 
@@ -395,7 +394,7 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@v6
         with:
-          go-version: '1.25'
+          go-version: '1.27'
           cache: false
 
       - name: Install fuse (local-storage only)
@@ -411,14 +410,12 @@ jobs:
         working-directory: backend/${{ matrix.service }}
         run: go generate ./...
 
-      # Pinned, not @latest: govulncheck v1.8.0+ requires Go >= 1.26 and
-      # this job runs Go 1.25 with GOTOOLCHAIN=local, so @latest failed to
-      # install and every vuln-scan job went red before scanning. v1.7.0 is
-      # the newest release whose go.mod is `go 1.25.0`. Bump together with
-      # the go-version above (the vuln DB is fetched live, so a pinned
-      # scanner still sees new advisories).
+      # Pinned, not @latest, so a govulncheck release that needs a newer Go
+      # than the go-version above cannot break install. Bump together with
+      # the go-version (the vuln DB is fetched live, so a pinned scanner
+      # still sees new advisories).
       - name: Install govulncheck
-        run: go install golang.org/x/vuln/cmd/govulncheck@v1.7.0
+        run: go install golang.org/x/vuln/cmd/govulncheck@v1.11.0
 
       - name: govulncheck (blocking gate + allowlist)
         working-directory: backend/${{ matrix.service }}
@@ -508,7 +505,7 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@v6
         with:
-          go-version: '1.25'
+          go-version: '1.27'
           cache-dependency-path: backend/${{ matrix.service }}/go.sum
 
       - name: Run go generate
@@ -557,7 +554,7 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@v6
         with:
-          go-version: '1.25'
+          go-version: '1.27'
           cache-dependency-path: backend/local-storage/go.sum
 
       - name: Install fuse
@@ -604,11 +601,11 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@v6
         with:
-          go-version: '1.25'
+          go-version: '1.27'
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
       - name: Verify Docker is available
         run: docker version
       - name: Install CGO build deps
@@ -663,12 +660,12 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
 
       - name: Setup Go
         uses: actions/setup-go@v6
         with:
-          go-version: '1.25'
+          go-version: '1.27'
 
       # Cross-compile prerequisites.
       # · libfuse-dev / pkg-config — local-storage's bazil.org/fuse uses
@@ -857,7 +854,7 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@v6
         with:
-          go-version: '1.25'
+          go-version: '1.27'
 
       - name: Download all tarballs
         uses: actions/download-artifact@v4

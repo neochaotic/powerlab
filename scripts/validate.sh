@@ -160,7 +160,7 @@ if [[ "$MODE" == "full" ]]; then
 				set -e
 				apt-get update -qq >/dev/null
 				apt-get install -y -qq libpam0g-dev wget gcc >/dev/null 2>&1
-				wget -q https://go.dev/dl/go1.25.0.linux-amd64.tar.gz -O /tmp/go.tar.gz
+				wget -q https://go.dev/dl/go1.27.5.linux-amd64.tar.gz -O /tmp/go.tar.gz
 				tar -C /usr/local -xzf /tmp/go.tar.gz
 				export PATH=$PATH:/usr/local/go/bin
 				cp -R /repo /work
