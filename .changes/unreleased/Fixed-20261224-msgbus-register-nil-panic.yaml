@@ -1,0 +1,9 @@
+kind: Fixed
+body: >-
+  user-service and local-storage no longer panic at boot when they start
+  before the message bus. Registering their event types read the HTTP
+  status of a nil response after a connection error; systemd restarted the
+  service about 5 seconds later. The retry loop now lives in a small
+  `pkg/msgbus` helper in each service that only reads the response when
+  there is one, with regression tests.
+time: 2026-12-24T09:55:00.000000-03:00
