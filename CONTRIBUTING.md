@@ -5,7 +5,7 @@ First off, thank you for considering contributing to PowerLab! It's people like 
 ## Tech Stack
 
 - **Frontend:** SvelteKit (Svelte 5 Runes), TypeScript, Tailwind CSS v4, Lucide Icons.
-- **Backend:** Go 1.25+, Echo v4, GORM, Docker SDK.
+- **Backend:** Go 1.27+, Echo v4, GORM, Docker SDK.
 - **Testing:** Vitest (Frontend), Go `testing` package (Backend).
 
 ## Test rule (mandatory)
@@ -87,7 +87,7 @@ The script bails on the first failure and prints exactly what broke. It catches 
 
 ### Prerequisites
 
-- [Go](https://golang.org/doc/install) 1.25 or higher.
+- [Go](https://golang.org/doc/install) 1.27 or higher.
 - [Node.js](https://nodejs.org/en/download/) (v20+ recommended) and `npm`.
 - [Docker](https://docs.docker.com/get-docker/) installed and running.
 
