@@ -14,7 +14,7 @@ import (
 	"github.com/neochaotic/powerlab/backend/core/pkg/config"
 	"github.com/neochaotic/powerlab/backend/core/pkg/utils/file"
 
-	"github.com/deepmap/oapi-codegen/pkg/middleware"
+	middleware "github.com/oapi-codegen/echo-middleware"
 	"github.com/getkin/kin-openapi/openapi3"
 	"github.com/getkin/kin-openapi/openapi3filter"
 	echojwt "github.com/labstack/echo-jwt/v4"

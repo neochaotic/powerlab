@@ -9,7 +9,7 @@ PowerLab follows an API-first design methodology. Every microservice has a canon
 
 ## Decision
 
-We use [`oapi-codegen`](https://github.com/deepmap/oapi-codegen) as our standard OpenAPI-to-Go generator.
+We use [`oapi-codegen`](https://github.com/oapi-codegen/oapi-codegen) as our standard OpenAPI-to-Go generator. _(Amended 2026-12-24: moved from the deprecated `github.com/deepmap/oapi-codegen` v1 to `github.com/oapi-codegen/oapi-codegen/v2`; the request validator is now `github.com/oapi-codegen/echo-middleware`.)_
 
 - Each service includes a `//go:generate` directive to invoke `oapi-codegen`.
 - The generator produces types, server interfaces, and request validators.

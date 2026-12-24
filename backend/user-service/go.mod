@@ -4,7 +4,6 @@ go 1.27.0
 
 require (
 	github.com/coreos/go-systemd v0.0.0-20191104093116-d3cd4ed1dbcf
-	github.com/deepmap/oapi-codegen v1.12.4
 	github.com/getkin/kin-openapi v0.154.0
 	github.com/glebarez/sqlite v1.11.0
 	github.com/labstack/echo-jwt/v4 v4.4.0
@@ -12,6 +11,8 @@ require (
 	github.com/msteinert/pam v1.2.0
 	github.com/neochaotic/powerlab/backend/common v0.4.8-alpha12
 	github.com/neochaotic/powerlab/backend/pkg v0.0.0-00010101000000-000000000000
+	github.com/oapi-codegen/echo-middleware v1.2.1
+	github.com/oapi-codegen/runtime v1.10.0
 	github.com/satori/go.uuid v1.2.0
 	github.com/stretchr/testify v1.12.1
 	golang.org/x/crypto v0.62.0
@@ -25,12 +26,11 @@ require (
 	github.com/apapsch/go-jsonmerge/v2 v2.0.0 // indirect
 	github.com/dustin/go-humanize v1.1.0 // indirect
 	github.com/glebarez/go-sqlite v1.23.0 // indirect
-	github.com/go-openapi/jsonpointer v0.22.5 // indirect
-	github.com/go-openapi/swag/jsonname v0.25.5 // indirect
+	github.com/go-openapi/jsonpointer v1.0.0 // indirect
 	github.com/golang-jwt/jwt/v4 v4.5.2 // indirect
 	github.com/golang-jwt/jwt/v5 v5.3.1 // indirect
 	github.com/google/uuid v1.6.0 // indirect
-	github.com/gorilla/mux v1.8.0 // indirect
+	github.com/gorilla/mux v1.8.1 // indirect
 	github.com/jinzhu/inflection v1.0.0 // indirect
 	github.com/jinzhu/now v1.1.5 // indirect
 	github.com/klauspost/cpuid/v2 v2.2.10 // indirect

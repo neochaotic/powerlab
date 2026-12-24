@@ -12,7 +12,7 @@ import (
 	"github.com/neochaotic/powerlab/backend/local-storage/codegen"
 	"github.com/neochaotic/powerlab/backend/local-storage/pkg/config"
 	v2 "github.com/neochaotic/powerlab/backend/local-storage/route/v2"
-	"github.com/deepmap/oapi-codegen/pkg/middleware"
+	middleware "github.com/oapi-codegen/echo-middleware"
 	"github.com/getkin/kin-openapi/openapi3"
 	"github.com/getkin/kin-openapi/openapi3filter"
 	"github.com/labstack/echo/v4"

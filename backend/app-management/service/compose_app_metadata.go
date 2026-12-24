@@ -109,17 +109,17 @@ func (a *ComposeApp) getExtensionMap() (map[string]interface{}, bool) {
 func (a *ComposeApp) AuthorType() codegen.StoreAppAuthorType {
 	storeInfo, err := a.StoreInfo(false)
 	if err != nil {
-		return codegen.Unknown
+		return codegen.AuthorTypeUnknown
 	}
 
 	if strings.EqualFold(storeInfo.Author, storeInfo.Developer) {
-		return codegen.Official
+		return codegen.AuthorTypeOfficial
 	}
 	if strings.EqualFold(storeInfo.Author, common.ComposeAppAuthorCasaOSTeam) {
-		return codegen.ByCasaos
+		return codegen.AuthorTypeByCasaOS
 	}
 
-	return codegen.Community
+	return codegen.AuthorTypeCommunity
 }
 
 // SetStoreAppID writes the store-app id into the compose file's
