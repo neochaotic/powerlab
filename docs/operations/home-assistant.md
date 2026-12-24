@@ -6,7 +6,7 @@ PowerLab installs Home Assistant from the App Store as the official **Home Assis
 
 - Linux host (Raspberry Pi 4/5, mini-PC or any amd64/arm64 server). Host networking does not work on Docker Desktop, so macOS installs cannot run it.
 - Port **8123** free on the host. Home Assistant always listens there; PowerLab does not remap it.
-- For Bluetooth: a working adapter and the host's BlueZ/D-Bus (present on Raspberry Pi OS, Debian and Ubuntu).
+- For Bluetooth: a working adapter and BlueZ running on the host. It is not always installed by default (Ubuntu Server minimal images, for example): `sudo apt install bluez && sudo systemctl enable --now bluetooth`. On Ubuntu, also see [Bluetooth and AppArmor](#bluetooth-and-apparmor).
 
 ## Install
 
@@ -23,7 +23,21 @@ Configuration lives in `/DATA/PowerLabAppData/homeassistant/config`. It is inclu
 | `cap_add: NET_ADMIN, NET_RAW` | Required by the Bluetooth integration to manage the adapter. |
 | `/run/dbus` (read-only) | Bluetooth talks to the host's BlueZ over D-Bus. |
 
+The container keeps Docker's default AppArmor profile. On Ubuntu that profile blocks Bluetooth, see below.
+
 The app does **not** run in privileged mode. See [ADR-0051](../decisions/0051-home-assistant-host-network-exception.md).
+
+## Bluetooth and AppArmor
+
+On hosts that enforce Docker's default AppArmor profile (`docker-default`), such as Ubuntu 24.04, the profile denies the container's D-Bus calls to BlueZ. Bluetooth then stays off, and the kernel log shows lines like:
+
+```text
+apparmor="DENIED" operation="dbus_method_call" ... member="Hello" ... label="docker-default"
+```
+
+Check with `sudo journalctl -k | grep -i 'apparmor.*dbus'`. Debian and Raspberry Pi OS usually do not enforce AppArmor for Docker and are not affected.
+
+The catalog entry does not change this, because the only one-line fix, running the container with `security_opt: [apparmor:unconfined]`, removes AppArmor confinement from an app that already shares the host network. If you accept that trade-off on your own host, add it through **Fork as Custom App** (same steps as for USB sticks below). Otherwise, use a Bluetooth proxy instead of a local adapter: an ESPHome Bluetooth proxy on an ESP32 works over the network and needs no host access.
 
 ## Zigbee, Z-Wave and Thread USB sticks
 
@@ -49,5 +63,5 @@ Home Assistant's Apps store (formerly add-ons) needs the Supervisor, which only 
 ## Troubleshooting
 
 - **Devices are not discovered:** check that the container runs with host networking (`docker inspect homeassistant --format '{{.HostConfig.NetworkMode}}'` should print `host`) and that the host firewall allows multicast (UDP 5353 and 1900) on the LAN.
-- **"Missing required permissions for Bluetooth management" in the log:** the container was created before the capabilities were added (an install from an older PowerLab version). Reinstall the app without deleting app data so PowerLab recreates the container.
+- **"Missing required permissions for Bluetooth management" in the log:** check, in order: BlueZ is running on the host (`systemctl status bluetooth`); AppArmor is not blocking D-Bus (see [Bluetooth and AppArmor](#bluetooth-and-apparmor)); the container has the capabilities (`docker inspect homeassistant --format '{{.HostConfig.CapAdd}}'` should list `NET_ADMIN` and `NET_RAW`). If they are missing, the container was created by an older PowerLab version: reinstall the app without deleting app data.
 - **Port 8123 already in use:** stop whatever holds the port (often an older Home Assistant container started outside PowerLab) and start the app again.
