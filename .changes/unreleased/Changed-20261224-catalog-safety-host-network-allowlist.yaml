@@ -1,0 +1,3 @@
+kind: Changed
+body: 'Catalog safety lint: `network_mode: host` is allowed for `homeassistant` only, via a per-app `HOST_NETWORK_ALLOWLIST` (ADR-0051), so the Home Assistant entry bundled from powerlab-store passes the strict CI gate. All other rules still apply to it; new self-tests cover the allowed app, another app still rejected, and privileged still rejected.'
+time: 2026-12-24T00:00:00Z
