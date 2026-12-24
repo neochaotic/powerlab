@@ -1,3 +1,4 @@
+import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
@@ -20,7 +21,21 @@ const pkg = JSON.parse(
 const APP_VERSION: string = process.env.POWERLAB_VERSION || pkg.version || 'dev';
 
 export default defineConfig({
-	plugins: [tailwindcss(), sveltekit()],
+	plugins: [
+		tailwindcss(),
+		sveltekit({
+			compilerOptions: {
+				runes: ({ filename }) => filename.split(/[/\\]/).includes('node_modules') ? undefined : true
+			},
+
+			adapter: adapter({
+				pages: 'build',
+				assets: 'build',
+				fallback: 'index.html', // SPA mode — all routes fall back to index
+				strict: false
+			})
+		})
+	],
 	define: {
 		// `__APP_VERSION__` is replaced at build time. Reference it from
 		// any .svelte / .ts file as a literal — Vite handles the

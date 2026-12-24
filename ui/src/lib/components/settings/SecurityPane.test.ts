@@ -1,7 +1,7 @@
 import { render, screen, fireEvent } from '@testing-library/svelte';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import SecurityPane from './SecurityPane.svelte';
-import type { OS } from '$lib/utils/os';
+import type { OS } from '#lib/utils/os.ts';
 
 type CertFormat = 'mobileconfig' | 'crt' | 'cer';
 type Props = {

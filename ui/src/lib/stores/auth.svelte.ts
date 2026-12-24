@@ -1,7 +1,7 @@
-import { browser, dev } from '$app/environment';
-import { api, onAuthError, setAuthToken } from '$lib/api/client';
-import { ENDPOINTS, type SuccessResponse } from '$lib/api/endpoints';
-import { toast } from '$lib/stores/toast.svelte';
+import { browser, dev } from '$app/env';
+import { api, onAuthError, setAuthToken } from '#lib/api/client.ts';
+import { ENDPOINTS, type SuccessResponse } from '#lib/api/endpoints.ts';
+import { toast } from '#lib/stores/toast.svelte.ts';
 
 /**
  * RegisterResult is the discriminated outcome of `auth.register()`.
@@ -9,12 +9,12 @@ import { toast } from '$lib/stores/toast.svelte';
  * (issue #306 — the original generic "backend error" was confusing
  * users on legitimate validation failures).
  */
-export type RegisterResult =
-	| 'ok'             // register + auto-login both succeeded
-	| 'passTooShort'   // backend PWD_IS_TOO_SIMPLE (10005)
-	| 'keyExpired'     // backend KEY_NOT_EXIST (10010) — setup token gone, restart wizard
-	| 'userExists'     // backend USER_EXIST (10007)
-	| 'failed';        // anything else (network, 5xx, unknown 4xx)
+export type RegisterResult = 
+	'ok' | // register + auto-login both succeeded
+	'passTooShort' | // backend PWD_IS_TOO_SIMPLE (10005)
+	'keyExpired' | // backend KEY_NOT_EXIST (10010) — setup token gone, restart wizard
+	'userExists' | // backend USER_EXIST (10007)
+	'failed'; // anything else (network, 5xx, unknown 4xx)
 
 // Backend response codes from backend/common/utils/common_err/e.go
 const BACKEND_CODE_PWD_TOO_SIMPLE = 10005;
@@ -135,8 +135,8 @@ export const auth = $state({
 			// After registration, immediately log in. Either success or
 			// fall through to a generic 'failed' (the wizard treats
 			// login failure right after register as "weird state").
-			return (await this.login(username, password)) === 'ok' ? 'ok' : 'failed';
-		} catch (error) {
+			return await this.login(username, password) === 'ok' ? 'ok' : 'failed';
+		} catch(error) {
 			console.error('Registration failed:', error);
 			return mapBackendCodeToRegisterResult(error);
 		} finally {

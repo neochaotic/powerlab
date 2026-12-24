@@ -19,7 +19,7 @@
 	`progress` and the component handles the rendering.
 -->
 <script lang="ts">
-	import { t } from "$lib/i18n/index.svelte";
+	import { t } from "#lib/i18n/index.svelte.ts";
 
 	interface PhaseMarker {
 		step: number;

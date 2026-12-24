@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { AlertCircle, AlertTriangle, ExternalLink, Hash, KeyRound, RefreshCw, Download } from 'lucide-svelte';
-	import { Button } from '$lib/components/ui/button';
+	import { Button } from '#lib/components/ui/button/index.ts';
 	import { fade } from 'svelte/transition';
-	import { cn } from '$lib/utils';
-	import { t } from '$lib/i18n/index.svelte';
-	import type { OS } from '$lib/utils/os';
+	import { cn } from '#lib/utils/index.ts';
+	import { t } from '#lib/i18n/index.svelte.ts';
+	import type { OS } from '#lib/utils/os.ts';
 
 	interface Props {
 		activeSecurityTab: OS;

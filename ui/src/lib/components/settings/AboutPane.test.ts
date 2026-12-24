@@ -18,7 +18,7 @@ vi.stubGlobal('localStorage', {
 	key: (i: number) => Object.keys(mockStorage)[i] ?? null
 } as Storage);
 
-vi.mock('$lib/stores/updater.svelte', () => ({
+vi.mock('#lib/stores/updater.svelte.ts', () => ({
 	updaterStore: {
 		releaseInfo: null,
 		checking: false,

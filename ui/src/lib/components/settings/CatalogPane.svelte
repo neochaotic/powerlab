@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { Store, ShieldAlert, Plus, Trash2, ExternalLink, RefreshCw } from 'lucide-svelte';
-	import { cn } from '$lib/utils';
-	import AsyncBoundary from '$lib/components/ui/AsyncBoundary.svelte';
+	import { cn } from '#lib/utils/index.ts';
+	import AsyncBoundary from '#lib/components/ui/AsyncBoundary.svelte';
 	import {
 		listCatalogSources,
 		addCatalogSource,
@@ -10,7 +10,7 @@
 		getCatalogStatus,
 		setCatalogEnabled,
 		type AppStoreSource
-	} from '$lib/api/catalog';
+	} from '#lib/api/catalog.ts';
 
 	// Settings → Catalog pane (ADR-0039).
 	//

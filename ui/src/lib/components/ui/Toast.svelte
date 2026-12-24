@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { fly } from 'svelte/transition';
 	import { CheckCircle, XCircle, AlertTriangle, Info, X } from 'lucide-svelte';
-	import { toast, type Toast } from '$lib/stores/toast.svelte';
-	import { cn } from '$lib/utils';
+	import { toast, type Toast } from '#lib/stores/toast.svelte.ts';
+	import { cn } from '#lib/utils/index.ts';
 
 	const icons = {
 		success: CheckCircle,

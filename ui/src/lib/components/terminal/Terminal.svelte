@@ -3,7 +3,7 @@
 	import { Terminal as XTerm } from 'xterm';
 	import { FitAddon } from 'xterm-addon-fit';
 	import { X, Maximize2, Minimize2 } from 'lucide-svelte';
-	import { getAuthToken } from '$lib/api/client';
+	import { getAuthToken } from '#lib/api/client.ts';
 	import 'xterm/css/xterm.css';
 
 	// Local-pty terminal. No credentials, no SSH, no Remote-Login config.

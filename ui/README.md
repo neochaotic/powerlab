@@ -78,7 +78,7 @@ src/
 
 ### i18n
 
-All user-facing strings go through `$lib/i18n`. Three locales are maintained: `en`, `pt-BR`, `es`. Use `{t('key.path')}` in templates.
+All user-facing strings go through `#lib/i18n`. Three locales are maintained: `en`, `pt-BR`, `es`. Use `{t('key.path')}` in templates.
 
 ## Testing
 

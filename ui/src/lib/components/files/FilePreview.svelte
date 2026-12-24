@@ -1,12 +1,12 @@
 <script lang="ts">
-	import type { FileItem } from '$lib/api/files';
-	import { getDownloadUrl, isApiSuccess, readFileContent } from '$lib/api/files';
+	import type { FileItem } from '#lib/api/files.ts';
+	import { getDownloadUrl, isApiSuccess, readFileContent } from '#lib/api/files.ts';
 	import { onMount } from 'svelte';
 	import { X, FileText, FileDigit, ExternalLink, Loader2, Music } from 'lucide-svelte';
-	import { Button } from '$lib/components/ui/button';
+	import { Button } from '#lib/components/ui/button/index.ts';
 	import { fade, fly } from 'svelte/transition';
-	import { formatSize } from '$lib/utils/format';
-	import { fileKind } from '$lib/utils/file-type';
+	import { formatSize } from '#lib/utils/format.ts';
+	import { fileKind } from '#lib/utils/file-type.ts';
 
 	interface Props {
 		item: FileItem;

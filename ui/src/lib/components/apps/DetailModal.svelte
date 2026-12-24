@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { X, Package } from 'lucide-svelte';
 	import { fade } from 'svelte/transition';
-	import { Button } from '$lib/components/ui/button';
-	import Markdown from '$lib/components/ui/Markdown.svelte';
-	import { t } from '$lib/i18n/index.svelte';
-	import type { ComposeAppStoreInfo } from '$lib/api/apps';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import Markdown from '#lib/components/ui/Markdown.svelte';
+	import { t } from '#lib/i18n/index.svelte.ts';
+	import type { ComposeAppStoreInfo } from '#lib/api/apps.ts';
 
 	/**
 	 * App Store detail sheet (#295): icon, tagline, screenshots,

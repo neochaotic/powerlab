@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { fade, fly, slide } from 'svelte/transition';
-	import { Button } from '$lib/components/ui/button';
+	import { Button } from '#lib/components/ui/button/index.ts';
 	import { 
 		Boxes, Cpu, Zap, Shield, Zap as Flash, 
 		Activity, Globe, Terminal, LayoutDashboard, 

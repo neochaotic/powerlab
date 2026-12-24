@@ -9,28 +9,28 @@
 		X,
 		Loader2
 	} from 'lucide-svelte';
-	import { cn } from '$lib/utils';
-	import { getAuthToken } from '$lib/api/client';
+	import { cn } from '#lib/utils/index.ts';
+	import { getAuthToken } from '#lib/api/client.ts';
 	import {
 		getComposeApp,
 		applyComposeAppSettings,
 		installComposeApp
-	} from '$lib/api/apps';
-	import { ENDPOINTS } from '$lib/api/endpoints';
+	} from '#lib/api/apps.ts';
+	import { ENDPOINTS } from '#lib/api/endpoints.ts';
 	import * as yaml from 'js-yaml';
-	import { deletePowerLabExtProperty } from '$lib/utils/compose-extension';
-	import ComposeForm from '$lib/components/orchestrator/ComposeForm.svelte';
-	import InstallModal from '$lib/components/apps/InstallModal.svelte';
-	import { useAppStore } from '$lib/stores/apps.svelte';
+	import { deletePowerLabExtProperty } from '#lib/utils/compose-extension.ts';
+	import ComposeForm from '#lib/components/orchestrator/ComposeForm.svelte';
+	import InstallModal from '#lib/components/apps/InstallModal.svelte';
+	import { useAppStore } from '#lib/stores/apps.svelte.ts';
 
 	const appStore = useAppStore();
-	import { page } from '$app/stores';
-	import { toast } from '$lib/stores/toast.svelte';
+	import { page } from '$app/state';
+	import { toast } from '#lib/stores/toast.svelte.ts';
 	import { goto } from '$app/navigation';
-	import { t } from '$lib/i18n/index.svelte';
-	import { parseLatestPhase, phaseProgress } from '$lib/utils/install-phase';
-	import { validateComposeName } from '$lib/utils/compose-name';
-	import { viewFromYaml } from '$lib/utils/compose-mutate';
+	import { t } from '#lib/i18n/index.svelte.ts';
+	import { parseLatestPhase, phaseProgress } from '#lib/utils/install-phase.ts';
+	import { validateComposeName } from '#lib/utils/compose-name.ts';
+	import { viewFromYaml } from '#lib/utils/compose-mutate.ts';
 
 	/**
 	 * Custom-app builder, one-way data flow per ADR-0030.
@@ -123,11 +123,11 @@ services:
 
 	onDestroy(stopLogStreaming);
 
-	const isFork = $derived($page.url.searchParams.get('fork') === '1');
+	const isFork = $derived(page.url.searchParams.get('fork') === '1');
 
 	onMount(async () => {
-		const appId = $page.url.searchParams.get('id');
-		const fork = $page.url.searchParams.get('fork') === '1';
+		const appId = page.url.searchParams.get('id');
+		const fork = page.url.searchParams.get('fork') === '1';
 		if (!appId) return;
 
 		try {
@@ -169,16 +169,13 @@ services:
 		try {
 			const parsed = yaml.load(yamlText) as Record<string, unknown> | null;
 			const services = parsed?.services as Record<string, unknown> | undefined;
-			const id =
-				(typeof parsed?.name === 'string' && parsed.name) ||
-				(services && Object.keys(services)[0]) ||
-				'app';
-			deployAppId = id;
+			const id = typeof parsed?.name === 'string' && parsed.name || services && Object.keys(services)[0] || 'app';
 
+			deployAppId = id;
 			startLogStreaming(id);
 
-			const editingId = $page.url.searchParams.get('id');
-			const fork = $page.url.searchParams.get('fork') === '1';
+			const editingId = page.url.searchParams.get('id');
+			const fork = page.url.searchParams.get('fork') === '1';
 			if (editingId && !fork) {
 				await applyComposeAppSettings(editingId, yamlText);
 			} else {
@@ -201,10 +198,8 @@ services:
 			if (found) {
 				deployResult = { success: true, message: t('orchestrator.serviceRunning') };
 			} else {
-				const lastErr = deployLogs
-					.slice()
-					.reverse()
-					.find((l) => /error|fail|denied|not found|permitted/i.test(l));
+				const lastErr = deployLogs.slice().reverse().find((l) => (/error|fail|denied|not found|permitted/i).test(l));
+
 				deployResult = {
 					success: false,
 					message: lastErr ?? t('orchestrator.deployFailed')
@@ -253,7 +248,7 @@ services:
 				<h1 class="text-sm font-bold tracking-tight text-white">
 					{isFork
 						? t('orchestrator.forkCustomApp')
-						: $page.url.searchParams.get('id')
+						: page.url.searchParams.get('id')
 							? t('orchestrator.editCustomApp')
 							: t('orchestrator.newCustomApp')}
 				</h1>
@@ -267,7 +262,7 @@ services:
 			<!-- View switcher -->
 			<div class="mr-4 flex items-center gap-1 rounded-xl bg-white/5 p-1">
 				<button
-					onclick={() => (activeView = 'split')}
+					onclick={() => activeView = 'split'}
 					aria-label={t('orchestrator.viewSplit')}
 					class={cn(
 						'flex h-7 items-center gap-2 rounded-lg px-3 text-[10px] font-bold uppercase tracking-widest transition-all',
@@ -280,7 +275,7 @@ services:
 					{t('orchestrator.viewSplit')}
 				</button>
 				<button
-					onclick={() => (activeView = 'form')}
+					onclick={() => activeView = 'form'}
 					aria-label={t('orchestrator.viewForm')}
 					class={cn(
 						'flex h-7 items-center gap-2 rounded-lg px-3 text-[10px] font-bold uppercase tracking-widest transition-all',
@@ -292,7 +287,7 @@ services:
 					{t('orchestrator.viewForm')}
 				</button>
 				<button
-					onclick={() => (activeView = 'yaml')}
+					onclick={() => activeView = 'yaml'}
 					aria-label={t('orchestrator.viewYaml')}
 					class={cn(
 						'flex h-7 items-center gap-2 rounded-lg px-3 text-[10px] font-bold uppercase tracking-widest transition-all',
@@ -330,7 +325,7 @@ services:
 			<AlertCircle class="h-3.5 w-3.5 shrink-0" />
 			<span class="font-mono">{error}</span>
 			<button
-				onclick={() => (error = null)}
+				onclick={() => error = null}
 				class="ml-auto text-red-400/60 hover:text-red-400"
 				aria-label="Dismiss error"
 			>
@@ -394,7 +389,7 @@ services:
 					<div class="mx-auto max-w-2xl p-8">
 						<ComposeForm
 							yaml={yamlText}
-							onChange={(newYaml) => (yamlText = newYaml)}
+							onChange={(newYaml) => yamlText = newYaml}
 							nameError={nameValidationError}
 						/>
 					</div>
@@ -423,12 +418,12 @@ services:
 								/>
 							</button>
 							<button
-								onclick={() => (activeView = activeView === 'split' ? 'yaml' : 'split')}
+								onclick={() => activeView = activeView === 'split' ? 'yaml' : 'split'}
 								aria-label={t('orchestrator.toggleSplit')}
 								class="h-3 w-3 rounded-full bg-amber-500"
 							></button>
 							<button
-								onclick={() => (activeView = 'form')}
+								onclick={() => activeView = 'form'}
 								aria-label={t('orchestrator.switchToForm')}
 								class="h-3 w-3 rounded-full bg-emerald-500"
 							></button>

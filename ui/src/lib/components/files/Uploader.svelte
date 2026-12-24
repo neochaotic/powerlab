@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { uploadFileChunk } from '$lib/api/files';
+	import { uploadFileChunk } from '#lib/api/files.ts';
 	import { Upload, Loader2 } from 'lucide-svelte';
-	import { t } from '$lib/i18n/index.svelte';
+	import { t } from '#lib/i18n/index.svelte.ts';
 
 	interface Props {
 		currentPath: string;

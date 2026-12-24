@@ -20,7 +20,7 @@
  *
  * Usage:
  *
- *   import { t, setLocale, getLocale, availableLocales } from '$lib/i18n';
+ *   import { t, setLocale, getLocale, availableLocales } from '#lib/i18n';
  *   t('dashboard.cpu')                          // "CPU Usage"
  *   t('apps.updatePrompt', { title: 'Plex' })   // string interpolation
  *   setLocale('pt-BR')                          // persists, refresh-safe

@@ -1,36 +1,36 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
-	import { useSettingsStore } from '$lib/stores/settings.svelte';
-	import { auth } from '$lib/stores/auth.svelte';
+	import { useSettingsStore } from '#lib/stores/settings.svelte.ts';
+	import { auth } from '#lib/stores/auth.svelte.ts';
 	import {
 		SlidersHorizontal, Network, Boxes, Info, Globe, Clock, Hash,
 		Power, RefreshCw, Copy, Check, ExternalLink, ShieldCheck, KeyRound,
 		Code2, Scale, Heart, Sparkles, Container, Zap, Wifi, AlertTriangle,
 		AlertCircle, ClipboardList, FileText, Store
 	} from 'lucide-svelte';
-	import { Button } from '$lib/components/ui/button';
-	import { cn } from '$lib/utils';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import { cn } from '#lib/utils/index.ts';
 	import { fade } from 'svelte/transition';
-	import { getAppManagementConfig, type AppManagementConfig } from '$lib/api/apps';
-	import { getGatewayPort, setGatewayPort } from '$lib/api/gateway';
-	import { api } from '$lib/api/client';
-	import { toast } from '$lib/stores/toast.svelte';
-	import { updaterStore } from '$lib/stores/updater.svelte';
-	import { getCurrentOS, type OS } from '$lib/utils/os';
-	import { probePortReachable } from '$lib/utils/probe';
-	import { computeRedirectIntent } from '$lib/utils/trust-dance';
-	import { t, setLocale, getLocale, availableLocales } from '$lib/i18n/index.svelte';
+	import { getAppManagementConfig, type AppManagementConfig } from '#lib/api/apps.ts';
+	import { getGatewayPort, setGatewayPort } from '#lib/api/gateway.ts';
+	import { api } from '#lib/api/client.ts';
+	import { toast } from '#lib/stores/toast.svelte.ts';
+	import { updaterStore } from '#lib/stores/updater.svelte.ts';
+	import { getCurrentOS, type OS } from '#lib/utils/os.ts';
+	import { probePortReachable } from '#lib/utils/probe.ts';
+	import { computeRedirectIntent } from '#lib/utils/trust-dance.ts';
+	import { t, setLocale, getLocale, availableLocales } from '#lib/i18n/index.svelte.ts';
 	import { Download, Languages } from 'lucide-svelte';
-	import AppsPane from '$lib/components/settings/AppsPane.svelte';
-	import GeneralPane from '$lib/components/settings/GeneralPane.svelte';
-	import NetworkPane from '$lib/components/settings/NetworkPane.svelte';
-	import SecurityPane from '$lib/components/settings/SecurityPane.svelte';
-	import AboutPane from '$lib/components/settings/AboutPane.svelte';
-	import AuditPane from '$lib/components/settings/AuditPane.svelte';
-	import LogsPane from '$lib/components/settings/LogsPane.svelte';
-	import CatalogPane from '$lib/components/settings/CatalogPane.svelte';
-	import PowerPane from '$lib/components/settings/PowerPane.svelte';
+	import AppsPane from '#lib/components/settings/AppsPane.svelte';
+	import GeneralPane from '#lib/components/settings/GeneralPane.svelte';
+	import NetworkPane from '#lib/components/settings/NetworkPane.svelte';
+	import SecurityPane from '#lib/components/settings/SecurityPane.svelte';
+	import AboutPane from '#lib/components/settings/AboutPane.svelte';
+	import AuditPane from '#lib/components/settings/AuditPane.svelte';
+	import LogsPane from '#lib/components/settings/LogsPane.svelte';
+	import CatalogPane from '#lib/components/settings/CatalogPane.svelte';
+	import PowerPane from '#lib/components/settings/PowerPane.svelte';
 
 	const store = useSettingsStore();
 

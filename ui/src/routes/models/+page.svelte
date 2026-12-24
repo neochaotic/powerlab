@@ -3,8 +3,8 @@
 		Brain, Sparkles, Cpu, Download, GitBranch, Gauge, Boxes,
 		ExternalLink, ArrowRight
 	} from 'lucide-svelte';
-	import AppHeader from '$lib/components/layout/AppHeader.svelte';
-	import { useSystemStore } from '$lib/stores/system.svelte';
+	import AppHeader from '#lib/components/layout/AppHeader.svelte';
+	import { useSystemStore } from '#lib/stores/system.svelte.ts';
 	import { onMount, onDestroy } from 'svelte';
 	import { goto } from '$app/navigation';
 

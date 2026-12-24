@@ -14,7 +14,7 @@ import {
 	getComposeAppDiskUsage,
 	type ComposeAppWithStoreInfo,
 	type ComposeAppStoreInfo
-} from '$lib/api/apps';
+} from '#lib/api/apps.ts';
 
 let installedApps = $state<Record<string, ComposeAppWithStoreInfo>>({});
 let appStoreCatalog = $state<Record<string, ComposeAppStoreInfo>>({});

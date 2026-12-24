@@ -2,8 +2,8 @@
  * System Settings store using Svelte 5 runes.
  */
 
-import { api } from '$lib/api/client';
-import { ENDPOINTS } from '$lib/api/endpoints';
+import { api } from '#lib/api/client.ts';
+import { ENDPOINTS } from '#lib/api/endpoints.ts';
 
 export interface SystemUtilization {
 	cpu: {

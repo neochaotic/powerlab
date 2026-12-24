@@ -4,7 +4,7 @@ import PowerPane from './PowerPane.svelte';
 
 (globalThis as unknown as { __APP_VERSION__: string }).__APP_VERSION__ = 'test';
 
-vi.mock('$lib/api/power', () => ({
+vi.mock('#lib/api/power.ts', () => ({
 	listPowerLabServices: vi.fn(),
 	restartPowerLabService: vi.fn(),
 	getServicesPreflight: vi.fn(),
@@ -18,7 +18,7 @@ import {
 	getServicesPreflight,
 	rebootHost,
 	shutdownHost
-} from '$lib/api/power';
+} from '#lib/api/power.ts';
 
 const SERVICES = [
 	{ name: 'powerlab-gateway', active_state: 'active', sub_state: 'running', pid: '1001' },

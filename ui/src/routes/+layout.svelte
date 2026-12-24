@@ -1,22 +1,22 @@
 <script lang="ts">
 	import '../app.css';
-	import Sidebar from '$lib/components/layout/Sidebar.svelte';
-	import LoginScreen from '$lib/components/auth/LoginScreen.svelte';
-	import SetupWizard from '$lib/components/auth/SetupWizard.svelte';
-	import ToastContainer from '$lib/components/ui/Toast.svelte';
-	import TrustStateChecker from '$lib/components/security/TrustStateChecker.svelte';
-	import UpgradeProgressOverlay from '$lib/components/system/UpgradeProgressOverlay.svelte';
-	import { auth } from '$lib/stores/auth.svelte';
-	import { ui } from '$lib/stores/ui.svelte';
-	import { versionHandshake } from '$lib/stores/versionHandshake.svelte';
-	import { api } from '$lib/api/client';
-	import { captureFrontendError, createErrorReporter } from '$lib/utils/error-reporter';
+	import Sidebar from '#lib/components/layout/Sidebar.svelte';
+	import LoginScreen from '#lib/components/auth/LoginScreen.svelte';
+	import SetupWizard from '#lib/components/auth/SetupWizard.svelte';
+	import ToastContainer from '#lib/components/ui/Toast.svelte';
+	import TrustStateChecker from '#lib/components/security/TrustStateChecker.svelte';
+	import UpgradeProgressOverlay from '#lib/components/system/UpgradeProgressOverlay.svelte';
+	import { auth } from '#lib/stores/auth.svelte.ts';
+	import { ui } from '#lib/stores/ui.svelte.ts';
+	import { versionHandshake } from '#lib/stores/versionHandshake.svelte.ts';
+	import { api } from '#lib/api/client.ts';
+	import { captureFrontendError, createErrorReporter } from '#lib/utils/error-reporter.ts';
 	import { onMount } from 'svelte';
 	import { fade, slide, scale } from 'svelte/transition';
-	import { Button } from '$lib/components/ui/button';
+	import { Button } from '#lib/components/ui/button/index.ts';
 	import { Download, X, RefreshCw, AlertTriangle } from 'lucide-svelte';
-	import { page } from '$app/stores';
-	import { t } from '$lib/i18n/index.svelte';
+	import { page } from '$app/state';
+	import { t } from '#lib/i18n/index.svelte.ts';
 
 	let { children } = $props();
 
@@ -152,14 +152,10 @@
 		the first successful dscl login auto-registers the DB record.
 	-->
 	<div class="relative z-10 h-full w-full">
-		{#if !auth.isInitialized && $page.url.pathname !== '/product'}
-			<div class="h-full w-full" in:fade={{ duration: 400 }}>
-				<SetupWizard />
-			</div>
-		{:else if !auth.isAuthenticated && $page.url.pathname !== '/product'}
-			<div class="h-full w-full" in:fade={{ duration: 400 }}>
-				<LoginScreen />
-			</div>
+		{#if !auth.isInitialized && page.url.pathname !== '/product'}
+			<div class="h-full w-full" in:fade={{ duration: 400 }}><SetupWizard /></div>
+		{:else if !auth.isAuthenticated && page.url.pathname !== '/product'}
+			<div class="h-full w-full" in:fade={{ duration: 400 }}><LoginScreen /></div>
 		{:else}
 			<!-- Main OS Interface -->
 			<div class="flex h-full w-full overflow-hidden" in:fade={{ duration: 600 }}>

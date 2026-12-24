@@ -4,7 +4,7 @@ import { load } from 'js-yaml';
 import ComposeForm from './ComposeForm.svelte';
 
 // The form fires a debounced port-availability check; keep it offline.
-vi.mock('$lib/api/apps', () => ({
+vi.mock('#lib/api/apps.ts', () => ({
 	checkPorts: vi.fn().mockResolvedValue({ data: {}, suggestions: {} })
 }));
 

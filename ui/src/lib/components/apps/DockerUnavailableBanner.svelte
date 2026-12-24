@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { AlertTriangle, ExternalLink } from 'lucide-svelte';
-	import { getDockerSystem } from '$lib/api/apps';
-	import type { ApiError } from '$lib/api/client';
-	import { t } from '$lib/i18n/index.svelte';
-	import { cn } from '$lib/utils';
+	import { getDockerSystem } from '#lib/api/apps.ts';
+	import type { ApiError } from '#lib/api/client.ts';
+	import { t } from '#lib/i18n/index.svelte.ts';
+	import { cn } from '#lib/utils/index.ts';
 
 	/**
 	 * Docker-missing banner (#63).

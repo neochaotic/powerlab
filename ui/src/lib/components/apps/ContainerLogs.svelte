@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { getComposeAppLogs } from '$lib/api/apps';
-	import { Button } from '$lib/components/ui/button';
+	import { getComposeAppLogs } from '#lib/api/apps.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
 	import { ScrollText, Download, Search, ArrowDown, Terminal } from 'lucide-svelte';
 	import { onMount, onDestroy, untrack } from 'svelte';
-	import { cn } from '$lib/utils';
-	import { t } from '$lib/i18n/index.svelte';
+	import { cn } from '#lib/utils/index.ts';
+	import { t } from '#lib/i18n/index.svelte.ts';
 
 	interface Props {
 		appId: string;

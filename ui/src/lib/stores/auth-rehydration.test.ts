@@ -36,14 +36,14 @@ describe('auth.svelte module init — synchronous JWT rehydration', () => {
 		// runs its module-init side effect on import). If the side
 		// effect is missing, getAuthToken() returns null and the test
 		// fails — exactly what would have caught the original bug.
-		const { getAuthToken } = await import('$lib/api/client');
+		const { getAuthToken } = await import('#lib/api/client.ts');
 		await import('./auth.svelte');
 
 		expect(getAuthToken()).toBe('rehydrated_jwt');
 	});
 
 	it('leaves authToken null when localStorage has no token', async () => {
-		const { getAuthToken } = await import('$lib/api/client');
+		const { getAuthToken } = await import('#lib/api/client.ts');
 		await import('./auth.svelte');
 
 		expect(getAuthToken()).toBeNull();

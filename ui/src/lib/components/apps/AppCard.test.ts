@@ -1,7 +1,7 @@
 import { render, screen, fireEvent } from '@testing-library/svelte';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import AppCard from './AppCard.svelte';
-import type { ComposeAppWithStoreInfo, ComposeAppStoreInfo } from '$lib/api/apps';
+import type { ComposeAppWithStoreInfo, ComposeAppStoreInfo } from '#lib/api/apps.ts';
 
 // Test fixtures cast via `unknown` because the production types
 // (ComposeAppWithStoreInfo) require fields like `compose` that

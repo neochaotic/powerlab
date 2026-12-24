@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { FileText, RefreshCw, AlertCircle, Download, Activity } from 'lucide-svelte';
-	import { cn } from '$lib/utils';
-	import { listLogFiles, readLogFile, type LogFileEntry } from '$lib/api/logs';
+	import { cn } from '#lib/utils/index.ts';
+	import { listLogFiles, readLogFile, type LogFileEntry } from '#lib/api/logs.ts';
 	import ServiceLogsTab from './ServiceLogsTab.svelte';
-	import AsyncBoundary from '$lib/components/ui/AsyncBoundary.svelte';
+	import AsyncBoundary from '#lib/components/ui/AsyncBoundary.svelte';
 
 	type Tab = 'files' | 'services';
 	let activeTab = $state<Tab>('files');

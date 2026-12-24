@@ -15,9 +15,9 @@ import {
 	preflightUpdate,
 	installUpdate,
 	getUpgradeStatus
-} from '$lib/api/updater';
-import type { CheckResult, PreflightResult, LastUpgrade } from '$lib/api/updater';
-import { toast } from '$lib/stores/toast.svelte';
+} from '#lib/api/updater.ts';
+import type { CheckResult, PreflightResult, LastUpgrade } from '#lib/api/updater.ts';
+import { toast } from '#lib/stores/toast.svelte.ts';
 import {
 	recordCheckSuccess,
 	recordCheckFailure,

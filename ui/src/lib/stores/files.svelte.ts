@@ -5,7 +5,7 @@
  * All data comes from the API — zero local business logic.
  */
 
-import { listDirectory, type FileItem } from '$lib/api/files';
+import { listDirectory, type FileItem } from '#lib/api/files.ts';
 
 type SortKey = 'name' | 'size' | 'modified';
 type SortDir = 'asc' | 'desc';

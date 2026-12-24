@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { Plus, X, Box, Network, HardDrive, Shield, AlertTriangle, Check } from 'lucide-svelte';
-	import { cn } from '$lib/utils';
-	import { checkPorts } from '$lib/api/apps';
-	import { t } from '$lib/i18n/index.svelte';
+	import { cn } from '#lib/utils/index.ts';
+	import { checkPorts } from '#lib/api/apps.ts';
+	import { t } from '#lib/i18n/index.svelte.ts';
 	import {
 		viewFromYaml,
 		setProjectName,
@@ -31,7 +31,7 @@
 		addLabel,
 		setLabelAt,
 		removeLabelAt
-	} from '$lib/utils/compose-mutate';
+	} from '#lib/utils/compose-mutate.ts';
 
 	/**
 	 * One-way Custom App form (per ADR-0030 + #374 / #375 patterns audit).

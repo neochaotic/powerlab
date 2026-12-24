@@ -22,7 +22,7 @@
 	this component just renders the resulting text.
 -->
 <script lang="ts">
-	import { t } from "$lib/i18n/index.svelte";
+	import { t } from "#lib/i18n/index.svelte.ts";
 
 	let {
 		logs,

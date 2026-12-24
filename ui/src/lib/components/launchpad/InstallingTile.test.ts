@@ -1,8 +1,8 @@
 import { render, screen, fireEvent } from '@testing-library/svelte';
 import { describe, it, expect, vi } from 'vitest';
 import InstallingTile from './InstallingTile.svelte';
-import type { InstallStateEntry } from '$lib/stores/install-state.svelte';
-import type { ComposeAppStoreInfo } from '$lib/api/apps';
+import type { InstallStateEntry } from '#lib/stores/install-state.svelte.ts';
+import type { ComposeAppStoreInfo } from '#lib/api/apps.ts';
 
 const baseEntry: InstallStateEntry = {
 	id: 'enclosed',

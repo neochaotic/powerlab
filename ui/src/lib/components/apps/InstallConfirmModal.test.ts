@@ -1,6 +1,6 @@
 import { render, screen, fireEvent } from '@testing-library/svelte';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import type { ComposeAppStoreInfo } from '$lib/api/apps';
+import type { ComposeAppStoreInfo } from '#lib/api/apps.ts';
 import InstallConfirmModal, { type PortChoice } from './InstallConfirmModal.svelte';
 
 const APP = {
