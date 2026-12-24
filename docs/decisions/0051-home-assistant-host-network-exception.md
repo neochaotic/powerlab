@@ -28,4 +28,4 @@ Each grant has a different justification:
 - **Positive:** Bluetooth runs in full mode instead of the degraded mode Home Assistant falls back to without the management API.
 - **Negative:** USB radios need a manual fork after install. Editing devices of a store app in place, or a device picker in the install flow, is a possible follow-up.
 - **Negative:** Linux only. Host networking does not work on Docker Desktop (macOS/Windows), and the UI already warns about it.
-- **Neutral:** The image stays on the `stable` tag, like the rest of `store/Apps`, so PowerLab's update check keeps tracking upstream releases.
+- **Neutral:** `store/Apps` is not shipped in the package; users get the app from `neochaotic/powerlab-store` via `community-catalog/`. That entry pins a version tag plus digest (for example `2026.12.3@sha256:…`), which is also what makes the update check work: only `latest` gets a digest comparison (`NeedCheckDigestTags`), so a `stable` tag would never show an update. The store's safety gates need the same per-app host-network exception.
