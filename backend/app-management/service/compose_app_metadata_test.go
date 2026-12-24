@@ -33,9 +33,9 @@ func TestAuthorType(t *testing.T) {
 		ext  string
 		want codegen.StoreAppAuthorType
 	}{
-		{"official", "  author: Alice\n  developer: Alice\n  main: web\n", codegen.Official},
-		{"bycasaos", "  author: CasaOS Team\n  developer: Someone\n  main: web\n", codegen.ByCasaos},
-		{"community", "  author: Alice\n  developer: Bob\n  main: web\n", codegen.Community},
+		{"official", "  author: Alice\n  developer: Alice\n  main: web\n", codegen.AuthorTypeOfficial},
+		{"bycasaos", "  author: CasaOS Team\n  developer: Someone\n  main: web\n", codegen.AuthorTypeByCasaOS},
+		{"community", "  author: Alice\n  developer: Bob\n  main: web\n", codegen.AuthorTypeCommunity},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {

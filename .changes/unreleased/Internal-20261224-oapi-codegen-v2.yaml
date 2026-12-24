@@ -1,0 +1,11 @@
+kind: Internal
+body: >-
+  OpenAPI code generation moves from the deprecated
+  github.com/deepmap/oapi-codegen v1.12.4 to
+  github.com/oapi-codegen/oapi-codegen/v2 v2.9.0, with the request
+  validator from github.com/oapi-codegen/echo-middleware and the runtime
+  from github.com/oapi-codegen/runtime. The `server` generator is now
+  `echo-server`, and the StoreAppAuthorType constants gain their type
+  prefix (`AuthorTypeOfficial` and so on), so the app-management callers
+  use the new names. The committed message-bus codegen is regenerated.
+time: 2026-12-24T09:40:00.000000-03:00
