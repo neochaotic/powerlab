@@ -109,6 +109,7 @@ func (a *ComposeApp) Pull(ctx context.Context, logWriter io.Writer) error {
 // hook (memory + disk preflight checks).
 func (a *ComposeApp) Up(ctx context.Context, service api.Compose) error {
 	a.injectEnvVariableToComposeApp()
+	dropUnavailableAppArmorProfiles(a)
 
 	if err := service.Up(ctx, (*codegen.ComposeApp)(a), composeUpOptions()); err != nil {
 		logger.Error("failed to start original compose app", zap.Error(err), zap.String("name", a.Name))
@@ -184,6 +185,7 @@ func (a *ComposeApp) UpWithCheckRequire(ctx context.Context, service api.Compose
 // + UpWithCheckRequire as their first phase.
 func (a *ComposeApp) Create(ctx context.Context, options api.CreateOptions, service api.Compose) error {
 	a.injectEnvVariableToComposeApp()
+	dropUnavailableAppArmorProfiles(a)
 	return service.Create(ctx, (*codegen.ComposeApp)(a), api.CreateOptions{})
 }
 

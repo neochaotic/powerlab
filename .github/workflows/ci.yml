@@ -481,6 +481,15 @@ jobs:
         run: ./scripts/check-catalog-app-safety.sh
         env:
           POWERLAB_CATALOG_SAFETY_STRICT: '1'
+      - name: Parse shipped AppArmor profiles
+        # Syntax check only (-Q skips loading into the kernel). Catches a
+        # broken profile before install.sh tries to load it on a host.
+        run: |
+          command -v apparmor_parser >/dev/null || sudo apt-get install -y apparmor
+          for f in scripts/apparmor/powerlab-*; do
+            echo "parsing $f"
+            sudo apparmor_parser -QTK "$f"
+          done
 
   # ─────────────────────────────────────────────────────────────────────
   # Backend integration tests (Phase 3 of #150 — Sprint 13.5). Build

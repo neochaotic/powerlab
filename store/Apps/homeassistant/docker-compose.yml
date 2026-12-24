@@ -24,6 +24,11 @@ services:
     cap_add:
       - NET_ADMIN
       - NET_RAW
+    # Docker's default AppArmor profile plus D-Bus access to BlueZ.
+    # Shipped and loaded by the installer; app-management drops this
+    # option on hosts where the profile is not loaded (ADR-0051).
+    security_opt:
+      - apparmor=powerlab-homeassistant
     volumes:
       - type: bind
         source: /DATA/AppData/homeassistant/config
@@ -47,7 +52,7 @@ x-casaos:
     en_us: Open source home automation that puts local control and privacy first.
   tips:
     before_install:
-      en_us: Linux only (host networking does not work on Docker Desktop). Runs Home Assistant Container, so the Apps (add-ons) store is not available; install companion services such as an MQTT broker as separate PowerLab apps. To use a Zigbee, Z-Wave or Thread USB stick, follow the PowerLab Home Assistant guide (Fork as Custom App, then add the stick under Devices using its /dev/serial/by-id/ path). Bluetooth needs BlueZ on the host; on Ubuntu, Docker's default AppArmor profile blocks it, see the guide.
+      en_us: Linux only (host networking does not work on Docker Desktop). Runs Home Assistant Container, so the Apps (add-ons) store is not available; install companion services such as an MQTT broker as separate PowerLab apps. To use a Zigbee, Z-Wave or Thread USB stick, follow the PowerLab Home Assistant guide (Fork as Custom App, then add the stick under Devices using its /dev/serial/by-id/ path). For Bluetooth, the host needs BlueZ (package bluez, bluetooth service running); see the PowerLab Home Assistant guide.
   web: "8123"
   index: /
   main: homeassistant
